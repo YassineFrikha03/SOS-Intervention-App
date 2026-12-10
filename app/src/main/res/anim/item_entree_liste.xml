@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. حركة دخول سطر واحد في القائمة بالظهور التدريجي والانزلاق الصاعد بمدة 350 ميلي ثانية -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="350"
+    android:interpolator="@android:anim/decelerate_interpolator">
+
+    <!-- 2. تلاشي الظهور من الشفافية الكاملة إلى الوضوح التام -->
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+
+    <!-- 3. انزلاق عمودي ناعم من أسفل الموضع الأصلي بنسبة 40 بالمئة حتى الاستقرار -->
+    <translate
+        android:fromYDelta="40%"
+        android:toYDelta="0%" />
+
+</set>
