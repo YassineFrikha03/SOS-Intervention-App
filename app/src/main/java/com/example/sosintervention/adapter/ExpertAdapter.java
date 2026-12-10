@@ -112,4 +112,14 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         // 18. إرجاع السطر الجاهز للعرض داخل القائمة
         return vueLigne;
     }
+
+    /** 19. تحديث بيانات القائمة دون إعادة إنشاء المحول مع تحذير بعدم تمرير نفس مرجع القائمة الداخلية للمحول لأن التنظيف سيفرغها قبل الإضافة */
+    public void mettreAJourListe(@NonNull List<Expert> nouvelleListe) {
+        // 20. إيقاف التحديث التلقائي المؤقت لتجنب إعادة رسم الواجهة مرتين متتاليتين وتحديث المحول نفسه دون إنشاء نسخة جديدة
+        setNotifyOnChange(false);
+        clear();
+        addAll(nouvelleListe);
+        // 21. إطلاق تحديث واحد للواجهة مع إعادة تفعيل الإشعار التلقائي تلقائياً
+        notifyDataSetChanged();
+    }
 }
