@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. شكل دائري يمثل مؤشر توفر الخبير باللون الأخضر -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- 2. أبعاد النقطة الدائرية بحجم 14 وحدة مستقلة عن الكثافة -->
+    <size
+        android:width="14dp"
+        android:height="14dp" />
+    <!-- 3. لون مؤشر التوفر الأخضر -->
+    <solid android:color="@color/vert_disponible" />
+</shape>
