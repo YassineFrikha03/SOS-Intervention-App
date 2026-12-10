@@ -1,76 +1,162 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. تخطيط سطر واحد لعرض بيانات خبير داخل القائمة دون أي خلفية ثابتة أو عناصر قابلة للتركيز -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 1. حاوية التباعد العمودي لسطر الخبير داخل القائمة مع منع النقر والتركيز لحماية مستمع النقر على الصف -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ligneExpert"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center_vertical"
-    android:minHeight="72dp"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    android:clickable="false"
+    android:descendantFocusability="blocksDescendants"
+    android:focusable="false"
+    android:focusableInTouchMode="false"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
 
-    <!-- 2. أيقونة تخصص الخبير على اليسار بحجم 48 وحدة مستقلة عن الكثافة -->
-    <ImageView
-        android:id="@+id/ivIconeSpecialite"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:contentDescription="@string/cd_icone_specialite"
-        android:scaleType="fitCenter"
-        tools:src="@drawable/ic_plombier" />
-
-    <!-- 3. عمود النصوص الذي يعرض اسم الخبير بالخط العريض وتخصصه أسفل منه -->
-    <LinearLayout
-        android:layout_width="0dp"
+    <!-- 2. بطاقة الخبير المستديرة بزوايا 18 ومؤثر لمس منسق مع القائمة دون تفعيل النقر المباشر -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/carteExpert"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:clickable="false"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:foreground="?attr/selectableItemBackground"
+        app:cardBackgroundColor="@color/surface_carte"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="2dp"
+        app:strokeColor="@color/contour_carte"
+        app:strokeWidth="1dp">
 
-        <!-- 4. اسم الخبير بالخط العريض ولون النص الرئيسي الصريح -->
-        <TextView
-            android:id="@+id/tvNomExpert"
+        <!-- 3. الصف الأفقي الداخلي الذي يضم الشريط الجانبي الملون ومحتوى بيانات الخبير -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/texte_principal"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            tools:text="Mohamed Ben Salah" />
+            android:clickable="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:minHeight="76dp"
+            android:orientation="horizontal">
 
-        <!-- 5. تخصص الخبير بلون النص الثانوي الصريح في سطر واحد -->
-        <TextView
-            android:id="@+id/tvSpecialite"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/texte_secondaire"
-            android:textSize="14sp"
-            tools:text="Plombier" />
+            <!-- 4. شريط عمودي جانبي بعرض 4 وحدات يأخذ لون تخصص الخبير -->
+            <View
+                android:id="@+id/vLisereSpecialite"
+                android:layout_width="4dp"
+                android:layout_height="match_parent"
+                android:background="@color/couleur_primaire"
+                android:clickable="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false" />
 
-    </LinearLayout>
+            <!-- 5. حاوية عناصر البطاقة الموزعة أفقياً بتركيز عمودي -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clickable="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
 
-    <!-- 6. التعريفة الساعية للخبير بالخط العريض وقابلة للتشطيب والتلوين الشرطي في المحول -->
-    <TextView
-        android:id="@+id/tvTarif"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="12dp"
-        android:textColor="@color/texte_principal"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        tools:text="55 DT/h" />
+                <!-- 6. دائرة خلفية أيقونة التخصص بحجم 52 وتظليل خفيف بنسبة 15 بالمئة -->
+                <FrameLayout
+                    android:id="@+id/flFondIcone"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/fond_cercle_icone"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false">
 
-    <!-- 7. مؤشر التوفر الدائري الأخضر أو الأحمر على أقصى اليمين -->
-    <ImageView
-        android:id="@+id/ivPastilleDispo"
-        android:layout_width="14dp"
-        android:layout_height="14dp"
-        android:contentDescription="@string/cd_disponible"
-        tools:src="@drawable/pastille_disponible" />
+                    <!-- 7. أيقونة تخصص الخبير متمركزة داخل الدائرة ومظللة بلون التخصص الكامل -->
+                    <ImageView
+                        android:id="@+id/ivIconeSpecialite"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center"
+                        android:clickable="false"
+                        android:contentDescription="@string/cd_icone_specialite"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:scaleType="fitCenter"
+                        tools:src="@drawable/ic_plombier" />
 
-</LinearLayout>
+                </FrameLayout>
+
+                <!-- 8. عمود اسم الخبير بالخط العريض وتخصصه أسفل منه -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:orientation="vertical">
+
+                    <!-- 9. اسم الخبير بالخط العريض بحجم 16 وحدة نصية -->
+                    <TextView
+                        android:id="@+id/tvNomExpert"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:maxLines="1"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="Mohamed Ben Salah" />
+
+                    <!-- 10. تخصص الخبير بلون النص الثانوي بحجم 13 وحدة نصية -->
+                    <TextView
+                        android:id="@+id/tvSpecialite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:clickable="false"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:maxLines="1"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="13sp"
+                        tools:text="Plombier" />
+
+                </LinearLayout>
+
+                <!-- 11. التعريفة الساعية بالخط العريض وقابلة للتشطيب الأحمر الشرطي -->
+                <TextView
+                    android:id="@+id/tvTarif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="12dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:textColor="@color/texte_principal"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="55 DT/h" />
+
+                <!-- 12. مؤشر التوفر الدائري الأخضر أو الأحمر على أقصى اليمين -->
+                <ImageView
+                    android:id="@+id/ivPastilleDispo"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:clickable="false"
+                    android:contentDescription="@string/cd_disponible"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    tools:src="@drawable/pastille_disponible" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

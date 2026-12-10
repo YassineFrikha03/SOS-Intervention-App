@@ -1,249 +1,394 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. التخطيط النهائي القابل للتمرير لشاشة تفاصيل الخبير المتوافق مع الوضع الأفقي والوضع الليلي -->
+<!-- 1. التخطيط المحدّث والقابل للتمرير لبطاقة تفاصيل الخبير مع ترويسة متدرجة وبطاقات عصرية -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fond_ecran"
     android:fillViewport="true"
     tools:context=".DetailActivity">
 
-    <!-- 2. الحاوية العمودية الرئيسية التي تضم بطاقة الهوية وبطاقة الإحداثيات وأزرار الإجراءات السريعة -->
+    <!-- 2. الحاوية العمودية الكاملة التي تجمع الترويسة المتدرجة وبطاقات المعلومات والأزرار -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="vertical">
 
-        <!-- 3. بطاقة الترويسة التي تعرض الأيقونة والاسم والتخصص والترتيب وشارة التوفر والتعريفة -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- 3. الترويسة الغامرة ذات التدرج اللوني الديناميكي والزوايا السفلية المستديرة -->
+        <LinearLayout
+            android:id="@+id/blocEnteteDetail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/detail_carte_fond"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp">
+            android:background="@drawable/fond_degrade_entete"
+            android:gravity="center_horizontal"
+            android:minHeight="210dp"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
 
-            <!-- 4. محتوى بطاقة الترويسة المرتب عمودياً في الوسط -->
-            <LinearLayout
+            <!-- 4. شريط أدوات مدمج بشفافية تامة لعرض زر الرجوع وعنوان الخبير -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbarDetail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:background="@android:color/transparent"
+                android:minHeight="?attr/actionBarSize"
+                app:navigationIconTint="@color/texte_sur_primaire"
+                app:titleTextColor="@color/texte_sur_primaire" />
 
-                <!-- 5. أيقونة تخصص الخبير بحجم 72 وحدة مستقلة عن الكثافة -->
+            <!-- 5. دائرة بيضاء بقطر 88 وحدة تحتضن أيقونة التخصص القابلة للانتقال المشترك -->
+            <FrameLayout
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/fond_cercle_blanc"
+                android:elevation="4dp">
+
+                <!-- 6. أيقونة تخصص الخبير مع اسم الانتقال المشترك الموحد -->
                 <ImageView
                     android:id="@+id/ivIconeDetail"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="center"
                     android:contentDescription="@string/cd_icone_specialite"
                     android:scaleType="fitCenter"
+                    android:transitionName="@string/transition_icone_expert"
                     tools:src="@drawable/ic_plombier" />
 
-                <!-- 6. الاسم الكامل للخبير بالخط العريض وبحجم 22 وحدة نصية -->
-                <TextView
-                    android:id="@+id/tvNomDetail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center"
-                    android:textColor="@color/detail_texte_principal"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    tools:text="Mohamed Ben Salah" />
+            </FrameLayout>
 
-                <!-- 7. تخصص الخبير تحت اسمه بلون النص الثانوي -->
-                <TextView
-                    android:id="@+id/tvSpecialiteDetail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="center"
-                    android:textColor="@color/detail_texte_secondaire"
-                    android:textSize="16sp"
-                    tools:text="Plombier" />
+            <!-- 7. الاسم الكامل للخبير بالخط العريض الأبيض -->
+            <TextView
+                android:id="@+id/tvNomDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/texte_sur_primaire"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                tools:text="Mohamed Ben Salah" />
 
-                <!-- 8. ترتيب الخبير ضمن القائمة المعروضة حالياً -->
-                <TextView
-                    android:id="@+id/tvRang"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/couleur_primaire"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    tools:text="Intervenant n°1 sur 14" />
+            <!-- 8. تخصص الخبير باللون الأبيض الهادئ -->
+            <TextView
+                android:id="@+id/tvSpecialiteDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/onde_blanche_interne"
+                android:textSize="15sp"
+                tools:text="Plombier" />
 
-                <!-- 9. شارة حالة التوفر ذات الخلفية الدائرية الخضراء أو الحمراء والنص الأبيض -->
-                <TextView
-                    android:id="@+id/tvBadgeDispo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/badge_disponible"
-                    android:paddingStart="16dp"
-                    android:paddingTop="6dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="6dp"
-                    android:textColor="@color/white"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    tools:text="Disponible" />
+            <!-- 9. شارة ترتيب الخبير داخل القائمة المعروضة بخلفية بيضاء شبه شفافة -->
+            <TextView
+                android:id="@+id/tvRang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/fond_puce_rang"
+                android:paddingStart="14dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="5dp"
+                android:textColor="@color/texte_sur_primaire"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Intervenant n°1 sur 14" />
 
-                <!-- 10. التعريفة الساعية للخبير مع إمكانية التلوين الأحمر والتشطيب الشرطي -->
-                <TextView
-                    android:id="@+id/tvTarifDetail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:textColor="@color/detail_texte_principal"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    tools:text="55 DT/h" />
+        </LinearLayout>
 
-                <!-- 11. ملاحظة توضيحية تظهر فقط للخبير غير المتاح بسعر يفوق 50 ديناراً -->
-                <TextView
-                    android:id="@+id/tvMentionTarif"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="center"
-                    android:text="@string/mention_tarif_indispo"
-                    android:textColor="@color/rouge_tarif"
-                    android:textSize="13sp"
-                    android:visibility="gone"
-                    tools:visibility="visible" />
-
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 12. بطاقة بيانات التواصل والموقع الجغرافي للخبير -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- 10. حاوية البطاقات الثلاث المرتبة عمودياً أسفل الترويسة -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/detail_carte_fond"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- 13. محتوى بطاقة الإحداثيات ووسائل الاتصال -->
-            <LinearLayout
+            <!-- 11. البطاقة الأولى لشارة التوفر والتعريفة الساعية مع القاعدة الشرطية -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/carteTarifDetail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                app:cardBackgroundColor="@color/surface_carte"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/contour_carte"
+                app:strokeWidth="1dp">
 
-                <!-- 14. تسمية حقل رقم الهاتف -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/libelle_telephone"
-                    android:textColor="@color/detail_texte_secondaire"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <!-- 15. قيمة رقم هاتف الخبير -->
-                <TextView
-                    android:id="@+id/tvTelephoneDetail"
+                <!-- 12. محتوى بطاقة التوفر والتعريفة الممركز أفقياً -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/detail_texte_principal"
-                    android:textSize="16sp"
-                    tools:text="+216 98 412 305" />
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-                <!-- 16. تسمية حقل البريد الإلكتروني -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/libelle_email"
-                    android:textColor="@color/detail_texte_secondaire"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    <!-- 13. شارة حالة التوفر الخضراء أو الحمراء -->
+                    <TextView
+                        android:id="@+id/tvBadgeDispo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/badge_disponible"
+                        android:paddingStart="18dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="18dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/texte_sur_primaire"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        tools:text="Disponible" />
 
-                <!-- 17. قيمة البريد الإلكتروني للخبير -->
-                <TextView
-                    android:id="@+id/tvEmailDetail"
+                    <!-- 14. قيمة التعريفة الساعية القابلة للتلوين الأحمر والتشطيب الشرطي -->
+                    <TextView
+                        android:id="@+id/tvTarifDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/texte_principal"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        tools:text="55 DT/h" />
+
+                    <!-- 15. ملاحظة تظهر فقط للخبير غير المتاح ذي السعر الأكبر من 50 ديناراً -->
+                    <TextView
+                        android:id="@+id/tvMentionTarif"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:text="@string/mention_tarif_indispo"
+                        android:textColor="@color/rouge_tarif"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 16. البطاقة الثانية لوسائل الاتصال والموقع الجغرافي مع أيقونات توضيحية ملونة -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/carteCoordonneesDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/surface_carte"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/contour_carte"
+                app:strokeWidth="1dp">
+
+                <!-- 17. صفوف الهاتف والبريد والموقع الجغرافي داخل بطاقة الإحداثيات -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/detail_texte_principal"
-                    android:textSize="16sp"
-                    tools:text="mohamed.bensalah@sosintervention.tn" />
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                <!-- 18. تسمية حقل الإحداثيات الجغرافية -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/libelle_gps"
-                    android:textColor="@color/detail_texte_secondaire"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    <!-- 18. صف رقم الهاتف مع أيقونة سماعة خضراء -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                <!-- 19. قيمة خط العرض وخط الطول المنسقة -->
-                <TextView
-                    android:id="@+id/tvGpsDetail"
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@string/cd_icone_telephone"
+                            android:src="@drawable/ic_coord_telephone" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/libelle_telephone"
+                                android:textColor="@color/texte_secondaire"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvTelephoneDetail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/texte_principal"
+                                android:textSize="15sp"
+                                tools:text="+216 98 412 305" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- 19. صف البريد الإلكتروني مع أيقونة مظروف ملونة -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@string/cd_icone_email"
+                            android:src="@drawable/ic_coord_email" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/libelle_email"
+                                android:textColor="@color/texte_secondaire"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvEmailDetail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/texte_principal"
+                                android:textSize="15sp"
+                                tools:text="mohamed.bensalah@sosintervention.tn" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- 20. صف الإحداثيات الجغرافية مع أيقونة دبوس زرقاء -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@string/cd_icone_gps"
+                            android:src="@drawable/ic_coord_gps" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/libelle_gps"
+                                android:textColor="@color/texte_secondaire"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvGpsDetail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/texte_principal"
+                                android:textSize="15sp"
+                                tools:text="36.80080, 10.18000" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 21. البطاقة الثالثة التي تضم أزرار الإجراءات السريعة الثلاثة المفعلة دائماً -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/carteActionsDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="8dp"
+                app:cardBackgroundColor="@color/surface_carte"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/contour_carte"
+                app:strokeWidth="1dp">
+
+                <!-- 22. أزرار الاتصال وتحديد الموقع وطلب عرض السعر مع محرك حالة الضغط -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/detail_texte_principal"
-                    android:textSize="16sp"
-                    tools:text="36.80080, 10.18000" />
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            </LinearLayout>
+                    <!-- 23. زر الاتصال باللون الأخضر وبحجم لمس مريح 56 وحدة -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAppeler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="56dp"
+                        android:stateListAnimator="@animator/etat_appui"
+                        android:text="@string/btn_appeler"
+                        android:textColor="@color/texte_sur_primaire"
+                        app:backgroundTint="@color/vert_disponible"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_action_appel"
+                        app:iconGravity="textStart"
+                        app:iconPadding="10dp"
+                        app:iconTint="@color/texte_sur_primaire" />
 
-        </com.google.android.material.card.MaterialCardView>
+                    <!-- 24. زر تحديد الموقع باللون الأزرق وبحجم لمس مريح 56 وحدة -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLocaliser"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="56dp"
+                        android:stateListAnimator="@animator/etat_appui"
+                        android:text="@string/btn_localiser"
+                        android:textColor="@color/texte_sur_primaire"
+                        app:backgroundTint="@color/specialite_plombier"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_action_carte"
+                        app:iconGravity="textStart"
+                        app:iconPadding="10dp"
+                        app:iconTint="@color/texte_sur_primaire" />
 
-        <!-- 20. زر الاتصال السريع بالخبير بعرض كامل وارتفاع لا يقل عن 48 وحدة -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAppeler"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:minHeight="52dp"
-            android:text="@string/btn_appeler"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/vert_disponible"
-            app:cornerRadius="10dp"
-            app:icon="@drawable/ic_action_appel"
-            app:iconGravity="textStart"
-            app:iconPadding="10dp"
-            app:iconTint="@color/white" />
+                    <!-- 25. زر طلب عرض السعر باللون الرئيسي وبحجم لمس مريح 56 وحدة -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDevis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="56dp"
+                        android:stateListAnimator="@animator/etat_appui"
+                        android:text="@string/btn_devis"
+                        android:textColor="@color/texte_sur_primaire"
+                        app:backgroundTint="@color/couleur_primaire"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_action_devis"
+                        app:iconGravity="textStart"
+                        app:iconPadding="10dp"
+                        app:iconTint="@color/texte_sur_primaire" />
 
-        <!-- 21. زر تحديد موقع الخبير على الخريطة بعرض كامل وارتفاع لا يقل عن 48 وحدة -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLocaliser"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:minHeight="52dp"
-            android:text="@string/btn_localiser"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/icone_plombier"
-            app:cornerRadius="10dp"
-            app:icon="@drawable/ic_action_carte"
-            app:iconGravity="textStart"
-            app:iconPadding="10dp"
-            app:iconTint="@color/white" />
+                </LinearLayout>
 
-        <!-- 22. زر طلب عرض سعر بالبريد أو الرسائل القصيرة بعرض كامل وارتفاع لا يقل عن 48 وحدة -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDevis"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:minHeight="52dp"
-            android:text="@string/btn_devis"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/couleur_primaire"
-            app:cornerRadius="10dp"
-            app:icon="@drawable/ic_action_devis"
-            app:iconGravity="textStart"
-            app:iconPadding="10dp"
-            app:iconTint="@color/white" />
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
     </LinearLayout>
 

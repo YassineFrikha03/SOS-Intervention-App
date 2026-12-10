@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. خلفية شارة ترتيب المتدخل شبه الشفافة فوق الترويسة المتدرجة -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 2. تدوير كامل لزوايا شارة الترتيب -->
+    <corners android:radius="16dp" />
+    <!-- 3. تعبئة بيضاء شبه شفافة لضمان تباين النص الأبيض -->
+    <solid android:color="@color/puce_rang_fond" />
+</shape>

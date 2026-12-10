@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. خلفية شارة عداد الخبراء بزوايا مستديرة ولون تمييز خفيف -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 2. تدوير كامل لزوايا شارة العداد -->
+    <corners android:radius="16dp" />
+    <!-- 3. تعبئة الشارة بلون التمييز منخفض الشفافية المتكيف مع المظهر -->
+    <solid android:color="@color/puce_compteur_fond" />
+</shape>

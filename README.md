@@ -41,12 +41,25 @@ Application Android native développée en **Java pur** (sans Kotlin, sans Compo
   - **Demander un devis** : boîte de dialogue Email (`ACTION_SENDTO` `mailto:`) ou SMS (`ACTION_SENDTO` `smsto:`), corps pré-rempli mentionnant le nom et la spécialité et se terminant **exactement** par `ExtraKeys.SIGNATURE` (`EL AYACHI Omar`).
   - **Sécurité Android 11+** : méthode unique `lancerIntentSecurise()` (`resolveActivity` + `try/catch` + `Toast` explicite) et bloc `<queries>` dans le Manifest.
 - **Bonus implémentés** :
-  - **Splash screen officiel animé** (`androidx.core:core-splashscreen:1.0.1`) avec logo SOS vectoriel en zone sûre 72/108 (`avd_logo_sos.xml`, pulsation sirène 1000 ms), animation de sortie (zoom + fondu 450 ms) et variante mode sombre (`values-night/colors.xml`).
-  - **Cascade d'entrée au premier lancement** (`res/anim/item_entree_liste.xml` + `layout_entree_liste.xml` + fondu d'en-tête), neutralisée définitivement après exécution (`setLayoutAnimation(null)`) et respectant le paramètre système d'accessibilité (`AnimationHelper.animationsActivees()`).
+  - **Refonte visuelle Material Design 3 & sélecteur d'apparence** : thème `DayNight` (`Clair` par défaut / `Sombre` / `Selon le système`) persisté dans `SharedPreferences` (`ThemeManager` + `SosApplication`), barre d'outils dégradée (`MaterialToolbar`), cartes colorées par spécialité (`PaletteSpecialite`), fiche à en-tête dégradé dynamique, nouveau logo adaptatif + monochrome Android 13+ + repli API 24–25.
+  - **Splash screen officiel animé** (`androidx.core:core-splashscreen:1.0.1`) avec logo SOS harmonisé en zone sûre 72/108 (`avd_logo_sos.xml`, pulsation sirène 1000 ms), animation de sortie (zoom + fondu 450 ms) et variante mode sombre (`values-night/colors.xml`).
+  - **Animations fluides et accessibles** : cascade d'entrée au premier lancement (`res/anim/`), halo pulsant sur les pastilles des disponibles (annulé au recyclage/détachement), filtre animé après mise à jour synchrone + compteur animé (`ValueAnimator`), transition partagée de l'icône vers la fiche (`ActivityOptionsCompat` + `supportFinishAfterTransition()`), cascade des cartes de la fiche + battement du badge « Disponible », et retour d'appui `StateListAnimator` (`res/animator/etat_appui.xml`). Toutes respectent `AnimationHelper.animationsActivees()`.
 
 ---
 
-## 4. Captures d'écran
+## 4. Apparence et animations (Refonte visuelle)
+
+| Thème clair (cartes colorées) | Thème sombre (`#0F1117` / `#1A1D26`) | Sélecteur d'apparence |
+| :---: | :---: | :---: |
+| ![Thème clair](docs/screenshots/13_theme_clair.png) | ![Thème sombre](docs/screenshots/14_theme_sombre.png) | ![Sélecteur de thème](docs/screenshots/15_selecteur_theme.png) |
+
+| Nouvelle fiche (en-tête dégradé par spécialité) | Nouveau logo adaptatif (tiroir d'applications) |
+| :---: | :---: |
+| ![Nouvelle fiche](docs/screenshots/16_fiche_nouvelle.png) | ![Icône lanceur](docs/screenshots/17_icone_lanceur.png) |
+
+---
+
+## 5. Captures d'écran fonctionnelles (Parties 1 à 5)
 
 | Splash screen | Annuaire complet (14 experts) | Annuaire filtré (8 disponibles) |
 | :---: | :---: | :---: |
@@ -64,30 +77,37 @@ Application Android native développée en **Java pur** (sans Kotlin, sans Compo
 
 ---
 
-## 5. Architecture du projet
+## 6. Architecture du projet
 
 ### Arborescence commentée
 ```text
 app/src/main/
-├── AndroidManifest.xml                  # Activités, thème splash sur MainActivity, bloc <queries> Android 11+
+├── AndroidManifest.xml                  # SosApplication, activités, thème splash sur MainActivity, <queries> Android 11+
 ├── java/com/example/sosintervention/
-│   ├── MainActivity.java                # Splash, cascade unique, liste maître/copie, filtre, Intent explicite
-│   ├── DetailActivity.java              # Fiche complète, reconstruction Expert, lancerIntentSecurise(), 3 actions
+│   ├── SosApplication.java              # Application : applique le thème sauvegardé dès le démarrage
+│   ├── MainActivity.java                # MaterialToolbar, sélecteur de thème, splash, cascade, filtre/compteur animés, transition partagée
+│   ├── DetailActivity.java              # En-tête dégradé par spécialité, cascade des cartes, lancerIntentSecurise(), 3 actions
 │   ├── model/
 │   │   └── Expert.java                  # Modèle (9 attributs, getTarifFormate, estIndisponibleEtCher, Serializable)
 │   ├── data/
 │   │   └── ExpertData.java              # Jeu de 14 experts tunisiens (8 disponibles, 6 indisponibles, cas limite 50.0)
 │   ├── adapter/
-│   │   └── ExpertAdapter.java           # ArrayAdapter<Expert>, ViewHolder, règle gris/rouge barré, mettreAJourListe()
+│   │   └── ExpertAdapter.java           # ArrayAdapter<Expert>, ViewHolder, cartes colorées, règle gris/barré, halo pulsant, mettreAJourListe()
 │   └── utils/
 │       ├── ExtraKeys.java               # 11 clés OE_EXPERT_* + SIGNATURE = "EL AYACHI Omar"
-│       └── AnimationHelper.java         # Vérification minSdk 24 de ANIMATOR_DURATION_SCALE
+│       ├── AnimationHelper.java         # Vérification minSdk 24 de ANIMATOR_DURATION_SCALE
+│       ├── ThemeManager.java            # Persistance OE_PREFS/OE_PREF_THEME (défaut MODE_CLAIR), fondu fenêtre, barres système
+│       └── PaletteSpecialite.java       # Couleur par spécialité (10 spécialités jour/nuit mappées sur iconeResId)
 └── res/
-    ├── anim/                            # item_entree_liste.xml, layout_entree_liste.xml (bonus cascade)
-    ├── drawable/                        # 10 icônes de spécialités (48dp), pastilles, badges, ic_logo_sos, avd_logo_sos
-    ├── layout/                          # activity_main.xml, item_expert.xml, activity_detail.xml
-    ├── values/                          # colors.xml, strings.xml, themes.xml (Theme.App.Starting)
-    └── values-night/                    # colors.xml (variante sombre splash_fond et cartes détail)
+    ├── anim/                            # item_entree_liste.xml, layout_entree_liste.xml (cascade d'entrée)
+    ├── animator/                        # etat_appui.xml (StateListAnimator scale 0.96 sur les boutons)
+    ├── drawable/                        # Icônes spécialités, icônes lanceur adaptatif/monochrome, logo splash, badges, fonds dégradés
+    ├── layout/                          # activity_main.xml, item_expert.xml (MaterialCardView), activity_detail.xml
+    ├── menu/                            # menu_main.xml (bouton action_theme lune/soleil)
+    ├── mipmap-anydpi-v26/               # ic_launcher.xml & ic_launcher_round.xml (adaptive-icon + monochrome)
+    ├── mipmap-anydpi/                   # Repli vectoriel API 24–25
+    ├── values/                          # colors.xml, strings.xml, themes.xml (Material3 DayNight NoActionBar + Theme.App.Starting)
+    └── values-night/                    # colors.xml & themes.xml (palette et surfaces sombres)
 ```
 
 ### Flux de navigation et d'Intents

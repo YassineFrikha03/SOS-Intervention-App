@@ -1,11 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. ملف الألوان المخصصة للوضع الليلي في التطبيق -->
+<!-- 1. ملف لوحة الألوان الكاملة للوضع الليلي لتطبيق SOS Intervention -->
 <resources>
-    <!-- 2. لون خلفية شاشة البداية بدرجة حمراء داكنة مناسبة للوضع الليلي -->
-    <color name="splash_fond">#8E1B1B</color>
+    <!-- 2. الألوان الأساسية القياسية -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
 
-    <!-- 3. ألوان بطاقات ونصوص شاشة التفاصيل لضمان القراءة الواضحة في الوضع الليلي -->
-    <color name="detail_carte_fond">#1E1E1E</color>
-    <color name="detail_texte_principal">#F5F5F5</color>
-    <color name="detail_texte_secondaire">#BDBDBD</color>
+    <!-- 3. الألوان الرئيسية وتدرج الترويسة وشاشة البداية في الوضع الليلي -->
+    <color name="couleur_primaire">#FF5A5F</color>
+    <color name="couleur_primaire_fonce">#C62828</color>
+    <color name="couleur_primaire_foncee">#C62828</color>
+    <color name="degrade_debut">#B71C1C</color>
+    <color name="degrade_fin">#E64A19</color>
+    <color name="couleur_accent">#FFCA28</color>
+    <color name="splash_fond">#B71C1C</color>
+
+    <!-- 4. ألوان الخلفيات والبطاقات والحدود المريحة للعين في الوضع الليلي -->
+    <color name="fond_ecran">#0F1117</color>
+    <color name="surface_carte">#1A1D26</color>
+    <color name="contour_carte">#2A2E3A</color>
+    <color name="detail_carte_fond">#1A1D26</color>
+
+    <!-- 5. ألوان النصوص عالية التباين في الوضع الليلي -->
+    <color name="texte_principal">#ECEEF4</color>
+    <color name="texte_secondaire">#A3A8B8</color>
+    <color name="texte_sur_primaire">#FFFFFF</color>
+    <color name="detail_texte_principal">#ECEEF4</color>
+    <color name="detail_texte_secondaire">#A3A8B8</color>
+
+    <!-- 6. ألوان حالة التوفر والسطر الرمادي المخصص للوضع الليلي والتعريفة الحمراء المشطوبة -->
+    <color name="gris_clair_ligne">#3A3F4B</color>
+    <color name="rouge_tarif">#FF6B6B</color>
+    <color name="vert_disponible">#66BB6A</color>
+    <color name="rouge_indisponible">#EF5350</color>
+
+    <!-- 7. ألوان الشارات الشفافة وزخارف الشعار والأمواج -->
+    <color name="puce_compteur_fond">#33FFCA28</color>
+    <color name="puce_rang_fond">#33FFFFFF</color>
+    <color name="onde_blanche_interne">#D9FFFFFF</color>
+    <color name="onde_blanche_externe">#8CFFFFFF</color>
+    <color name="motif_lanceur_discret">#14FFFFFF</color>
+
+    <!-- 8. درجات مضيئة لألوان التخصصات لضمان الوضوح الكافي فوق البطاقات الداكنة -->
+    <color name="specialite_plombier">#42A5F5</color>
+    <color name="specialite_serrurier">#FFCA28</color>
+    <color name="specialite_electricien">#FFD54F</color>
+    <color name="specialite_cafe">#A1887F</color>
+    <color name="specialite_telecom">#9575CD</color>
+    <color name="specialite_vitrier">#26C6DA</color>
+    <color name="specialite_chauffagiste">#FFA726</color>
+    <color name="specialite_climatisation">#81D4FA</color>
+    <color name="specialite_electromenager">#4DB6AC</color>
+    <color name="specialite_menuisier">#BCAAA4</color>
+    <color name="specialite_defaut">#FF5A5F</color>
+
+    <!-- 9. ألوان تظليل الأيقونات الموروثة بنسختها الملائمة للوضع الليلي -->
+    <color name="icone_plombier">#42A5F5</color>
+    <color name="icone_serrurier">#FFCA28</color>
+    <color name="icone_electricien">#FFD54F</color>
+    <color name="icone_cafe">#A1887F</color>
+    <color name="icone_telecom">#9575CD</color>
+    <color name="icone_vitrier">#26C6DA</color>
+    <color name="icone_chauffagiste">#FFA726</color>
+    <color name="icone_climatisation">#81D4FA</color>
+    <color name="icone_electromenager">#4DB6AC</color>
+    <color name="icone_menuisier">#BCAAA4</color>
 </resources>
