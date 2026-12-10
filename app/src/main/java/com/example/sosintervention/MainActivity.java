@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.Animation;
 import android.view.animation.AnticipateInterpolator;
 import android.widget.CheckBox;
 import android.widget.ListView;
@@ -179,23 +180,26 @@ public class MainActivity extends AppCompatActivity {
         lvExperts.setAdapter(expertAdapter);
         lvExperts.setEmptyView(tvListeVide);
 
-        // 34. استرجاع حالة التصفية وتعيين خانة الاختيار قبل تسجيل المستمع لمنع حدوث تحديث مزدوج للقائمة
+        // 34. تعطيل أي إعادة تشغيل مستقبلية لحركة تدرج القائمة أثناء التصفية أو التدوير
+        neutraliserAnimationCascade(estRecreation, animationsActives);
+
+        // 35. استرجاع حالة التصفية وتعيين خانة الاختيار قبل تسجيل المستمع لمنع حدوث تحديث مزدوج للقائمة
         boolean etatFiltre = (savedInstanceState != null) && savedInstanceState.getBoolean(ETAT_FILTRE, false);
         cbDisponibles.setChecked(etatFiltre);
         if (etatFiltre) {
-            // 35. تطبيق التصفية مباشرة إذا كانت الخانة مفعلة قبل التدوير
+            // 36. تطبيق التصفية مباشرة إذا كانت الخانة مفعلة قبل التدوير
             appliquerFiltre(true);
         } else {
-            // 36. تحديث العداد بالعدد الكامل عند عدم تفعيل التصفية
+            // 37. تحديث العداد بالعدد الكامل عند عدم تفعيل التصفية
             mettreAJourCompteur();
         }
 
-        // 37. ربط خانة التصفية بمستمع فوري بعد الاسترجاع لتفاعل مباشر دون تحديث مزدوج
+        // 38. ربط خانة التصفية بمستمع فوري بعد الاسترجاع لتفاعل مباشر دون تحديث مزدوج
         cbDisponibles.setOnCheckedChangeListener((bouton, estCoche) -> appliquerFiltre(estCoche));
 
-        // 38. TODO الجزء 3: إضافة مستمع النقر على سطر الخبير لفتح شاشة التفاصيل عبر نية صريحة
+        // 39. TODO الجزء 3: إضافة مستمع النقر على سطر الخبير لفتح شاشة التفاصيل عبر نية صريحة
 
-        // 39. حساب عدد الخبراء المتاحين وعدد حالات غير المتاح ذي التعريفة الأكبر من 50 ديناراً
+        // 40. حساب عدد الخبراء المتاحين وعدد حالات غير المتاح ذي التعريفة الأكبر من 50 ديناراً
         int nbDisponibles = 0;
         int nbIndisponiblesEtChers = 0;
         for (Expert expert : listeComplete) {
@@ -207,7 +211,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // 40. طباعة ملخص التحقق في سجل التصحيح للتأكد من سلامة البيانات وحالات الاختبار
+        // 41. طباعة ملخص التحقق في سجل التصحيح للتأكد من سلامة البيانات وحالات الاختبار
         Log.d(
                 TAG_DEBUG,
                 "Chargement : "
@@ -220,7 +224,7 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /** 41. حفظ حالة خانة التصفية عند تدوير الشاشة أو إعادة إنشاء النشاط */
+    /** 42. حفظ حالة خانة التصفية عند تدوير الشاشة أو إعادة إنشاء النشاط */
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -229,9 +233,36 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** 42. بناء قائمة جديدة ومستقلة انطلاقاً من القائمة الرئيسية المرجعية مع الحفاظ التام على الترتيب الأصلي */
+    /** 43. تحييد حركة تدرج القائمة فور انتهائها أو مباشرة عند التدوير وتعطيل الحركات لمنع تكرارها عند التصفية */
+    private void neutraliserAnimationCascade(boolean estRecreation, boolean animationsActives) {
+        if (estRecreation || !animationsActives || lvExperts.getLayoutAnimation() == null) {
+            // 44. إزالة حركة التخطيط مباشرة لضمان عدم تشغيلها أبداً أثناء عمليات التصفية
+            lvExperts.setLayoutAnimation(null);
+            return;
+        }
+        // 45. إزالة حركة التخطيط تلقائياً فور انتهاء عرض التدرج الأولي
+        lvExperts.setLayoutAnimationListener(new Animation.AnimationListener() {
+            /** 46. استدعاء عند بداية حركة التدرج دون إجراء إضافي */
+            @Override
+            public void onAnimationStart(Animation animation) {
+            }
+
+            /** 47. إزالة حركة التخطيط عند الانتهاء لضمان عدم إعادتها أثناء التصفية */
+            @Override
+            public void onAnimationEnd(Animation animation) {
+                lvExperts.setLayoutAnimation(null);
+            }
+
+            /** 48. استدعاء عند تكرار الحركة دون إجراء إضافي */
+            @Override
+            public void onAnimationRepeat(Animation animation) {
+            }
+        });
+    }
+
+    /** 49. بناء قائمة جديدة ومستقلة انطلاقاً من القائمة الرئيسية المرجعية مع الحفاظ التام على الترتيب الأصلي */
     private ArrayList<Expert> construireListeFiltree(boolean uniquementDisponibles) {
-        // 43. إنشاء قائمة جديدة في كل مرة دون تعديل أو تفريغ القائمة الرئيسية أبداً
+        // 50. إنشاء قائمة جديدة في كل مرة دون تعديل أو تفريغ القائمة الرئيسية أبداً
         ArrayList<Expert> resultat = new ArrayList<>();
         for (Expert expert : listeComplete) {
             if (!uniquementDisponibles || expert.isEstDisponible()) {
@@ -241,22 +272,22 @@ public class MainActivity extends AppCompatActivity {
         return resultat;
     }
 
-    /** 44. تطبيق التصفية بتحديث المحول الموجود نفسه دون إنشاء نسخة جديدة منه ودون تمرير قائمة العرض الداخلية */
+    /** 51. تطبيق التصفية بتحديث المحول الموجود نفسه دون إنشاء نسخة جديدة منه ودون إعادة تشغيل حركة التدرج */
     private void appliquerFiltre(boolean uniquementDisponibles) {
-        // 45. تحديث المحول الحالي بقائمة جديدة تماماً لتجنب تفريغ القائمة الداخلية قبل الإضافة والالتزام بعدم إعادة إنشاء المحول
+        // 52. تحديث المحول الحالي بقائمة جديدة تماماً لتجنب تفريغ القائمة الداخلية قبل الإضافة والالتزام بعدم إعادة إنشاء المحول
         expertAdapter.mettreAJourListe(construireListeFiltree(uniquementDisponibles));
         mettreAJourCompteur();
-        // 46. إعادة موضع التمرير إلى أعلى القائمة بعد كل عملية تصفية
+        // 53. إعادة موضع التمرير إلى أعلى القائمة بعد كل عملية تصفية دون جدولة أي حركة تدرج
         lvExperts.setSelection(0);
     }
 
-    /** 47. تحديث نص عداد الخبراء المعروضين حالياً في القائمة */
+    /** 54. تحديث نص عداد الخبراء المعروضين حالياً في القائمة */
     private void mettreAJourCompteur() {
         int nbAffiches = expertAdapter.getCount();
         tvCompteur.setText(getResources().getQuantityString(R.plurals.compteur_experts, nbAffiches, nbAffiches));
     }
 
-    /** 48. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
+    /** 55. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
     @Override
     protected void onDestroy() {
         super.onDestroy();
