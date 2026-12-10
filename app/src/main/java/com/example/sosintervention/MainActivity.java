@@ -258,7 +258,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // 48. إنشاء نية صريحة نحو شاشة التفاصيل الداخلية ونقل الحقول الإحدى عشرة بثوابت المفاتيح وبأنواعها الأصلية
+        // 48. إنشاء نية صريحة نحو شاشة التفاصيل ونقل الحقول الإحدى عشرة بثوابت المفاتيح مع إضافة واحد للترتيب لأن الفهرس يبدأ من الصفر وتمرير العدد المعروض حالياً بدلاً من رقم ثابت
         Intent intent = new Intent(MainActivity.this, DetailActivity.class);
         intent.putExtra(ExtraKeys.KEY_NOM, expert.getNom());
         intent.putExtra(ExtraKeys.KEY_SPECIALITE, expert.getSpecialite());

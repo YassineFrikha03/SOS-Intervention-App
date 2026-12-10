@@ -201,7 +201,7 @@ public class DetailActivity extends AppCompatActivity {
 
     /** 27. فتح أي تطبيق خرائط متوفر على موقع الخبير الجغرافي دون فرض حزمة محددة */
     private void localiserExpert() {
-        // 28. تنسيق الإحداثيات بالمحلية الأمريكية لضمان النقطة العشرية وترميز اسم الخبير للعلامة
+        // 28. تنسيق الإحداثيات بالمحلية الأمريكية لضمان النقطة العشرية بدلاً من الفاصلة مع ترميز اسم الخبير لمنع تعطل الرابط بسبب المسافات والرموز الخاصة
         String lat = String.format(Locale.US, "%.6f", expert.getLatitude());
         String lng = String.format(Locale.US, "%.6f", expert.getLongitude());
         Uri uriGeo = Uri.parse(
