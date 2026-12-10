@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. شعار تطبيق الطوارئ المتجهي المصمم داخل المنطقة الآمنة الدائرية بقطر 72 من أصل 108 -->
+<!-- 1. شعار شاشة البداية المتناغم مع الشعار الجديد داخل المنطقة الآمنة الدائرية بقطر 72 من أصل 108 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- 2. مجموعة موجات صفارة الإنذار حول الشعار بنقطة ارتكاز في المركز تماماً -->
+    <!-- 2. مجموعة موجات صفارة الإنذار فوق السقف بنقطة ارتكاز في المركز للتحريك المتزامن -->
     <group
         android:name="groupe_ondes"
         android:pivotX="54"
         android:pivotY="54">
 
-        <!-- 3. الموجة الداخلية الأولى المكونة من قوسين أبيضين شبه شفافين على الجانبين -->
+        <!-- 3. الموجة الداخلية فوق سقف المنزل داخل المنطقة الآمنة -->
         <path
             android:name="onde_interne"
-            android:pathData="M70.97,37.03 A24,24 0 0,1 70.97,70.97 M37.03,70.97 A24,24 0 0,1 37.03,37.03"
+            android:pathData="M47.6,31.4 A9,9 0 0,1 60.4,31.4"
             android:strokeAlpha="0.85"
-            android:strokeColor="#FFFFFF"
+            android:strokeColor="@color/texte_sur_primaire"
             android:strokeLineCap="round"
-            android:strokeWidth="2.6" />
+            android:strokeWidth="2.5" />
 
-        <!-- 4. الموجة الخارجية الثانية المكونة من قوسين أبيضين أكثر شفافية داخل المنطقة الآمنة -->
+        <!-- 4. الموجة الخارجية فوق سقف المنزل داخل المنطقة الآمنة -->
         <path
             android:name="onde_externe"
-            android:pathData="M74.51,33.49 A29,29 0 0,1 74.51,74.51 M33.49,74.51 A29,29 0 0,1 33.49,33.49"
+            android:pathData="M44.1,27.2 A14,14 0 0,1 63.9,27.2"
             android:strokeAlpha="0.55"
-            android:strokeColor="#FFFFFF"
+            android:strokeColor="@color/texte_sur_primaire"
             android:strokeLineCap="round"
             android:strokeWidth="2.2" />
     </group>
@@ -37,17 +37,24 @@
         android:pivotX="54"
         android:pivotY="54">
 
-        <!-- 6. الدائرة البيضاء الممتلئة في وسط الشعار -->
+        <!-- 6. شكل المنزل الأبيض العصري بسقف مائل وزوايا سفلية مستديرة -->
         <path
-            android:name="cercle_fond"
-            android:fillColor="#FFFFFF"
-            android:pathData="M54,35 A19,19 0 1,1 54,73 A19,19 0 1,1 54,35 Z" />
+            android:name="maison_fond"
+            android:fillColor="@color/texte_sur_primaire"
+            android:pathData="M54,36 L33,53 L38,53 L38,73 C38,75.8 40.2,78 43,78 L65,78 C67.8,78 70,75.8 70,73 L70,53 L75,53 Z" />
 
-        <!-- 7. علامة الصليب الحمراء للطوارئ باللون الرئيسي للتطبيق -->
-        <path
-            android:name="croix_urgence"
-            android:fillColor="@color/couleur_primaire"
-            android:pathData="M50,43h8v7h7v8h-7v7h-8v-7h-7v-8h7V43z" />
+        <!-- 7. مجموعة تموضع مفتاح الصيانة في وسط المنزل -->
+        <group
+            android:scaleX="0.82"
+            android:scaleY="0.82"
+            android:translateX="44.2"
+            android:translateY="51.5">
+            <!-- 8. مسار مفتاح الربط بلون خلفية شاشة البداية لضمان الانسجام البصري -->
+            <path
+                android:name="cle_urgence"
+                android:fillColor="@color/splash_fond"
+                android:pathData="M22.7,19l-9.1,-9.1c0.9,-2.3 0.4,-5 -1.5,-6.9 -2,-2 -5,-2.4 -7.4,-1.3L9,6 6,9 1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1c1.9,1.9 4.6,2.4 6.9,1.5l9.1,9.1c0.4,0.4 1,0.4 1.4,0l2.3,-2.3c0.5,-0.4 0.5,-1.1 0.1,-1.4z" />
+        </group>
     </group>
 
 </vector>
