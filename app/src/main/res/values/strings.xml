@@ -1,0 +1,24 @@
+<resources>
+    <!-- Textes principaux mta3 l'application SOS Intervention -->
+    <string name="app_name">SOS Intervention</string>
+    <string name="header_subtitle">Annuaire d\'urgences domestiques 24h/24 • Tunisie</string>
+    <string name="admins_label">Admins : Yassine Frikha &amp; Omar Ayachi</string>
+
+    <!-- Filtre obligatoire demande fi l'enonce -->
+    <string name="filtre_disponibles_uniquement">Afficher uniquement les disponibles</string>
+    <string name="search_hint">Rechercher un expert ou une spécialité…</string>
+
+    <!-- Etats de disponibilite -->
+    <string name="statut_disponible">Disponible</string>
+    <string name="statut_indisponible">Indisponible</string>
+    <string name="empty_list_title">Aucun intervenant trouvé</string>
+    <string name="empty_list_subtitle">Essayez de modifier votre recherche ou de désactiver le filtre de disponibilité.</string>
+
+    <!-- Fiche DetailActivity -->
+    <string name="detail_title">Fiche d\'Intervention</string>
+    <string name="btn_appeler">Appeler</string>
+    <string name="btn_localiser">Localiser</string>
+    <string name="btn_demander_devis">Demander un devis</string>
+    <string name="btn_sms_rapide">SMS urgent</string>
+    <string name="btn_ajouter_expert_admin">Ajouter expert</string>
+</resources>

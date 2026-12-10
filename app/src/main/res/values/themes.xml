@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Theme moderne Material 3 mta3 SOS Intervention -->
+    <style name="Base.Theme.SOSIntervention" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_light</item>
+        <item name="colorSecondary">@color/brand_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/bg_screen</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/brand_navy_dark</item>
+    </style>
+
+    <style name="Theme.SOSIntervention" parent="Base.Theme.SOSIntervention" />
+</resources>

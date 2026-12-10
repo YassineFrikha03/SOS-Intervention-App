@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Palette mta3 les couleurs modernes lel application SOS Intervention -->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Couleurs principales mta3 l'identite visuelle -->
+    <color name="brand_navy_dark">#0B132B</color>
+    <color name="brand_navy">#172554</color>
+    <color name="brand_primary">#1D4ED8</color>
+    <color name="brand_primary_dark">#1E40AF</color>
+    <color name="brand_primary_light">#DBEAFE</color>
+    <color name="brand_primary_Container">#EFF6FF</color>
+
+    <!-- Couleur d'accentuation SOS Urgence -->
+    <color name="brand_accent">#EA580C</color>
+    <color name="brand_accent_light">#FFEDD5</color>
+
+    <!-- Arriere-plans w surfaces -->
+    <color name="bg_screen">#F1F5F9</color>
+    <color name="bg_card_default">#FFFFFF</color>
+    <!-- Gris clair obligatoire ken l'expert indisponible W tarif > 50 DT -->
+    <color name="bg_row_gris_clair">#E2E8F0</color>
+    <color name="stroke_card_default">#E2E8F0</color>
+    <color name="stroke_card_gris">#CBD5E1</color>
+    <color name="bg_input_field">#F8FAFC</color>
+
+    <!-- Couleurs mta3 el ktiba (Textes) -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Couleurs mta3 el tarif w disponibilite -->
+    <color name="tarif_default">#1D4ED8</color>
+    <color name="tarif_rouge_barre">#DC2626</color>
+    <color name="status_green">#16A34A</color>
+    <color name="status_green_bg">#DCFCE7</color>
+    <color name="status_red">#DC2626</color>
+    <color name="status_red_bg">#FEE2E2</color>
+
+    <!-- Couleurs pour les boutons d'actions rapides -->
+    <color name="action_call_green">#15803D</color>
+    <color name="action_map_blue">#1D4ED8</color>
+    <color name="action_quote_orange">#EA580C</color>
+</resources>
