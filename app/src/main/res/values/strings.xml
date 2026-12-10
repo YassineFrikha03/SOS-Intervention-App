@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 1. ملف السلاسل النصية باللغة الفرنسية لتطبيق SOS Intervention -->
 <resources>
-    <!-- 2. اسم التطبيق الرئيسي -->
+    <!-- 2. اسم التطبيق الرئيسي وعنوانه الفرعي -->
     <string name="app_name">SOS Intervention</string>
+    <string name="sous_titre_app">Urgences domestiques 24h/24</string>
 
     <!-- 3. نص خانة التصفية الخاصة بعرض الخبراء المتاحين فقط -->
     <string name="filtre_disponibles">Afficher uniquement les disponibles</string>
@@ -26,10 +27,15 @@
     <!-- 7. صيغة عرض التعريفة الساعية بالدينار التونسي -->
     <string name="format_tarif">%s DT/h</string>
 
-    <!-- 8. أوصاف إمكانية الوصول لأيقونة التخصص ومؤشر حالة التوفر -->
+    <!-- 8. أوصاف إمكانية الوصول للأيقونات والرسوم التوضيحية -->
     <string name="cd_icone_specialite">Icône de la spécialité de l\'expert</string>
     <string name="cd_disponible">Disponible</string>
     <string name="cd_indisponible">Indisponible</string>
+    <string name="cd_changer_theme">Changer l\'apparence</string>
+    <string name="cd_illustration_vide">Illustration liste vide</string>
+    <string name="cd_icone_telephone">Icône téléphone</string>
+    <string name="cd_icone_email">Icône adresse email</string>
+    <string name="cd_icone_gps">Icône position GPS</string>
 
     <!-- 9. رسالة تظهر عند فراغ قائمة الخبراء المعروضة -->
     <string name="liste_vide">Aucun expert disponible pour le moment</string>
@@ -62,4 +68,13 @@
     <string name="canal_sms">Par SMS</string>
     <string name="devis_sujet">Demande de devis : %1$s (%2$s)</string>
     <string name="devis_corps">Bonjour %1$s,\n\nJe souhaite obtenir un devis pour une intervention urgente en tant que %2$s. Pourriez-vous m\'indiquer vos disponibilités et une estimation du coût ?\n\nCordialement,</string>
+
+    <!-- 16. نصوص محدد المظهر بين الوضع النهاري والليلي وإعداد النظام -->
+    <string name="theme_titre_dialogue">Apparence</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="theme_systeme">Selon le système</string>
+
+    <!-- 17. اسم الانتقال المشترك لأيقونة الخبير بين الشاشتين -->
+    <string name="transition_icone_expert" translatable="false">transition_icone_expert</string>
 </resources>
