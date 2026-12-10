@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Layout moderne mta3 Activite 2 : La Fiche d'Intervention (DetailActivity) -->
+<!-- Layout epure w professionnel mta3 Activite 2 : La Fiche d'Intervention (DetailActivity) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -14,7 +14,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Header Hero Premium mta3 Fiche d'Intervention -->
+        <!-- Header sobre : Retour + Rang « Intervenant n°X sur Y » + Identite de l'expert -->
         <LinearLayout
             android:id="@+id/detailHeader"
             android:layout_width="match_parent"
@@ -24,9 +24,8 @@
             android:orientation="vertical"
             android:paddingHorizontal="18dp"
             android:paddingTop="14dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="22dp">
 
-            <!-- Barre superieure : Retour + Logo miniature + Rang obligatoire « Intervenant n°4 sur 12 » -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -42,75 +41,50 @@
                     android:padding="8dp"
                     android:src="@drawable/ic_arrow_back" />
 
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginStart="10dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/ic_logo_sos_emblem" />
-
-                <TextView
+                <View
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="8dp"
-                    android:layout_weight="1"
-                    android:text="@string/detail_title"
-                    android:textColor="@color/white"
-                    android:textSize="17.5sp"
-                    android:textStyle="bold" />
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
 
-                <!-- Badge obligatoire mta3 el rang (ex: Intervenant n°4 sur 12) -->
+                <!-- Rang obligatoire fi el lista (ex: Intervenant n°4 sur 12) -->
                 <TextView
                     android:id="@+id/tvRangIntervenant"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_orange_glow_pill"
-                    android:paddingHorizontal="12dp"
+                    android:background="@drawable/bg_glass_pill"
+                    android:paddingHorizontal="13dp"
                     android:paddingVertical="6dp"
                     android:text="Intervenant n°1 sur 14"
-                    android:textColor="#FDBA74"
-                    android:textSize="11.5sp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Medaillon central m3a halo lumineux + icone specialite -->
+            <!-- Icone mta3 el specialite -->
             <FrameLayout
-                android:layout_width="98dp"
-                android:layout_height="98dp"
-                android:layout_marginTop="12dp">
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_icon_container">
 
-                <View
-                    android:layout_width="98dp"
-                    android:layout_height="98dp"
-                    android:background="@drawable/bg_logo_halo" />
-
-                <FrameLayout
-                    android:layout_width="76dp"
-                    android:layout_height="76dp"
+                <ImageView
+                    android:id="@+id/ivDetailIcone"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/bg_icon_container">
-
-                    <ImageView
-                        android:id="@+id/ivDetailIcone"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@string/app_name"
-                        android:src="@drawable/ic_plombier" />
-                </FrameLayout>
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_plombier" />
             </FrameLayout>
 
-            <!-- Isem l'expert en gras + specialite -->
             <TextView
                 android:id="@+id/tvDetailNom"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="sans-serif-black"
+                android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:text="Youssef Kammoun"
                 android:textColor="@color/white"
-                android:textSize="23sp"
+                android:textSize="21sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -123,7 +97,7 @@
                 android:textColor="#CBD5E1"
                 android:textSize="14sp" />
 
-            <!-- Badge disponibilite (pastille khadhra / 7amra + statut) -->
+            <!-- Badge disponibilite sobre -->
             <LinearLayout
                 android:id="@+id/layoutDetailBadgeDispo"
                 android:layout_width="wrap_content"
@@ -132,13 +106,13 @@
                 android:background="@drawable/bg_badge_disponible"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="13dp"
                 android:paddingVertical="5dp">
 
                 <View
                     android:id="@+id/viewDetailPastille"
-                    android:layout_width="10dp"
-                    android:layout_height="10dp"
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
                     android:background="@drawable/bg_pastille_verte" />
 
                 <TextView
@@ -146,36 +120,36 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="7dp"
-                    android:text="Disponible immédiatement"
+                    android:text="Disponible"
                     android:textColor="@color/status_green"
-                    android:textSize="12.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Zone scrollable mta3 el profil kemel + simulateur + boutons Intents implicites -->
+        <!-- Contenu aere : Fiche unique d'informations + 3 Boutons d'actions rapides -->
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
             android:clipToPadding="false"
-            android:paddingBottom="26dp">
+            android:paddingBottom="24dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="14dp">
+                android:paddingHorizontal="18dp"
+                android:paddingTop="18dp">
 
-                <!-- Carte 1 : Tuiles d'informations completes de l'intervenant -->
+                <!-- Carte unique epuree regroupant toutes les donnees du profil -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardProfilExpert"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="3dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="2dp"
                     app:strokeColor="@color/stroke_card_default"
                     app:strokeWidth="1dp">
 
@@ -183,433 +157,205 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="18dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Coordonnées &amp; Tarification"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <!-- Tuile 1 : Tarif horaire -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="13dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:background="@drawable/bg_icon_container">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:text="DT"
-                                    android:textColor="@color/brand_primary"
-                                    android:textSize="12.5sp"
-                                    android:textStyle="bold" />
-                            </FrameLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Tarif horaire officiel"
-                                    android:textColor="@color/text_muted"
-                                    android:textSize="11.5sp" />
-
-                                <TextView
-                                    android:id="@+id/tvDetailTarif"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="45 DT/h"
-                                    android:textColor="@color/tarif_default"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginVertical="11dp"
-                            android:background="@color/stroke_card_default" />
-
-                        <!-- Tuile 2 : Telephone -->
+                        <!-- Tarif horaire -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-
-                            <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:background="@drawable/bg_tile_green">
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_gravity="center"
-                                    android:contentDescription="Téléphone"
-                                    android:src="@drawable/ic_call"
-                                    app:tint="@color/action_call_green" />
-                            </FrameLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Ligne directe d'urgence"
-                                    android:textColor="@color/text_muted"
-                                    android:textSize="11.5sp" />
-
-                                <TextView
-                                    android:id="@+id/tvDetailTelephone"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="+216 52 340 112"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="14.5sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginVertical="11dp"
-                            android:background="@color/stroke_card_default" />
-
-                        <!-- Tuile 3 : Email professionnel -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:background="@drawable/bg_tile_orange">
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_gravity="center"
-                                    android:contentDescription="Email"
-                                    android:src="@drawable/ic_email_quote"
-                                    app:tint="@color/action_quote_orange" />
-                            </FrameLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Adresse email professionnelle"
-                                    android:textColor="@color/text_muted"
-                                    android:textSize="11.5sp" />
-
-                                <TextView
-                                    android:id="@+id/tvDetailEmail"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="youssef.kammoun@sos-intervention.tn"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="13.5sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginVertical="11dp"
-                            android:background="@color/stroke_card_default" />
-
-                        <!-- Tuile 4 : Coordonnees GPS -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <FrameLayout
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:background="@drawable/bg_icon_container">
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_gravity="center"
-                                    android:contentDescription="GPS"
-                                    android:src="@drawable/ic_location"
-                                    app:tint="@color/action_map_blue" />
-                            </FrameLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Coordonnées GPS de géolocalisation"
-                                    android:textColor="@color/text_muted"
-                                    android:textSize="11.5sp" />
-
-                                <TextView
-                                    android:id="@+id/tvDetailCoordonnees"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="36.8065, 10.1815"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Carte 2 : Simulateur interactif de cout d'intervention en DT -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardSimulateurCout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="3dp"
-                    app:strokeColor="@color/stroke_card_default"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Simulateur de coût estimatif"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnMoinsHeures"
-                                style="@style/Widget.Material3.Button.OutlinedButton"
-                                android:layout_width="44dp"
-                                android:layout_height="44dp"
-                                android:insetTop="0dp"
-                                android:insetBottom="0dp"
-                                android:padding="0dp"
-                                android:text="−"
-                                android:textSize="18sp"
-                                android:textStyle="bold"
-                                app:cornerRadius="12dp" />
 
                             <TextView
-                                android:id="@+id/tvDureeEstimee"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="14dp"
-                                android:text="1 h"
-                                android:textColor="@color/text_primary"
-                                android:textSize="16.5sp"
-                                android:textStyle="bold" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnPlusHeures"
-                                style="@style/Widget.Material3.Button.OutlinedButton"
-                                android:layout_width="44dp"
-                                android:layout_height="44dp"
-                                android:insetTop="0dp"
-                                android:insetBottom="0dp"
-                                android:padding="0dp"
-                                android:text="+"
-                                android:textSize="18sp"
-                                android:textStyle="bold"
-                                app:cornerRadius="12dp" />
-
-                            <View
                                 android:layout_width="0dp"
-                                android:layout_height="1dp"
-                                android:layout_weight="1" />
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Tarif horaire"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13.5sp" />
 
-                            <LinearLayout
+                            <TextView
+                                android:id="@+id/tvDetailTarif"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_estimator_box"
-                                android:gravity="end"
-                                android:orientation="vertical"
-                                android:paddingHorizontal="14dp"
-                                android:paddingVertical="7dp">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Total estimé"
-                                    android:textColor="@color/text_muted"
-                                    android:textSize="11sp" />
-
-                                <TextView
-                                    android:id="@+id/tvCoutTotalEstime"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="45 DT"
-                                    android:textColor="@color/brand_accent"
-                                    android:textSize="18sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
+                                android:background="@drawable/bg_tarif_pill_default"
+                                android:paddingHorizontal="11dp"
+                                android:paddingVertical="4dp"
+                                android:text="45 DT/h"
+                                android:textColor="@color/tarif_default"
+                                android:textSize="14.5sp"
+                                android:textStyle="bold" />
                         </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="13dp"
+                            android:background="@color/stroke_card_default" />
+
+                        <!-- Telephone -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Téléphone"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvDetailTelephone"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="+216 52 340 112"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="13dp"
+                            android:background="@color/stroke_card_default" />
+
+                        <!-- Email -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="12dp"
+                                android:text="Email"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvDetailEmail"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="youssef.kammoun@sos-intervention.tn"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="13dp"
+                            android:background="@color/stroke_card_default" />
+
+                        <!-- Coordonnees GPS -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Coordonnées GPS"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvDetailCoordonnees"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="36.8065, 10.1815"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Bloc 3 : Actions Rapides (3 Boutons Intents Implicites Obligatoires + Bonus SMS) -->
+                <!-- Les 3 boutons d'actions rapides obligatoires (Intents implicites) -->
                 <LinearLayout
                     android:id="@+id/blocActionsRapides"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginBottom="8dp"
-                        android:text="Actions rapides d'intervention"
-                        android:textColor="@color/text_primary"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <!-- Appeler + Localiser -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <!-- 1. Bouton Appeler (ACTION_DIAL) -->
+                        <!-- 1. Appeler -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAppeler"
                             android:layout_width="0dp"
-                            android:layout_height="56dp"
+                            android:layout_height="54dp"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
                             android:text="@string/btn_appeler"
                             android:textColor="@color/white"
-                            android:textSize="14.5sp"
+                            android:textSize="14sp"
                             android:textStyle="bold"
                             app:backgroundTint="@color/action_call_green"
-                            app:cornerRadius="16dp"
+                            app:cornerRadius="14dp"
                             app:icon="@drawable/ic_call"
                             app:iconGravity="textStart"
                             app:iconTint="@color/white" />
 
-                        <!-- 2. Bouton Localiser (ACTION_VIEW geo:) -->
+                        <!-- 2. Localiser -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnLocaliser"
                             android:layout_width="0dp"
-                            android:layout_height="56dp"
+                            android:layout_height="54dp"
                             android:layout_marginStart="6dp"
                             android:layout_weight="1"
                             android:text="@string/btn_localiser"
                             android:textColor="@color/white"
-                            android:textSize="14.5sp"
+                            android:textSize="14sp"
                             android:textStyle="bold"
                             app:backgroundTint="@color/action_map_blue"
-                            app:cornerRadius="16dp"
+                            app:cornerRadius="14dp"
                             app:icon="@drawable/ic_location"
                             app:iconGravity="textStart"
                             app:iconTint="@color/white" />
                     </LinearLayout>
 
-                    <!-- 3. Bouton Demander un devis (ACTION_SENDTO mailto: avec signature obligatoire) -->
+                    <!-- 3. Demander un devis -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnDemanderDevis"
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="10dp"
                         android:text="@string/btn_demander_devis"
                         android:textColor="@color/white"
-                        android:textSize="15sp"
+                        android:textSize="14.5sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/action_quote_orange"
-                        app:cornerRadius="16dp"
+                        app:backgroundTint="@color/brand_navy"
+                        app:cornerRadius="14dp"
                         app:icon="@drawable/ic_email_quote"
                         app:iconGravity="textStart"
                         app:iconTint="@color/white" />
 
-                    <!-- Bonus : Demander un devis par SMS (ACTION_SENDTO smsto: avec la meme signature) -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSmsDevis"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="6dp"
-                        android:text="Demander un devis par SMS"
-                        android:textColor="@color/brand_primary"
-                        android:textSize="13.5sp"
-                        android:textStyle="bold"
-                        app:cornerRadius="16dp"
-                        app:icon="@drawable/ic_sms"
-                        app:iconGravity="textStart"
-                        app:iconTint="@color/brand_primary"
-                        app:strokeColor="@color/brand_primary" />
-
-                    <!-- Mention signature officielle -->
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:gravity="center"
-                        android:text="Demandes signées officiellement par Yassine Frikha et Omar Ayachi"
-                        android:textColor="@color/text_muted"
-                        android:textSize="11.5sp" />
                 </LinearLayout>
 
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
 
-    <!-- Overlay de chargement pour les actions rapides -->
+    <!-- Overlay de chargement pour les transitions -->
     <include layout="@layout/view_page_loader" />
 
 </FrameLayout>
