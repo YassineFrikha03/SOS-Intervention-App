@@ -10,11 +10,15 @@ import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.view.animation.AnticipateInterpolator;
+import android.widget.CheckBox;
+import android.widget.ListView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.splashscreen.SplashScreen;
 
+import com.example.sosintervention.adapter.ExpertAdapter;
 import com.example.sosintervention.data.ExpertData;
 import com.example.sosintervention.model.Expert;
 import com.example.sosintervention.utils.AnimationHelper;
@@ -42,47 +46,59 @@ public class MainActivity extends AppCompatActivity {
     // 7. معامل تكبير الشعار أثناء حركة الخروج
     private static final float FACTEUR_ZOOM_SORTIE = 1.6f;
 
-    // 8. القائمة الرئيسية المرجعية لجميع الخبراء والتي لن يتم تفريغها أبداً للحفاظ على البيانات عند التصفية دون إعادة إنشاء المحول
+    // 8. القائمة الرئيسية المرجعية لجميع الخبراء والتي لن يتم تفريغها أبداً ولا تُمرر للمحول مباشرة
     private ArrayList<Expert> listeComplete;
 
-    // 9. مؤشر منطقي يحدد انتهاء مدة حركة شعار البداية للسماح بالانتقال إلى الواجهة الرئيسية
+    // 9. نسخة مستقلة من القائمة مخصصة للعرض والتحديث داخل المحول دون المساس بالقائمة الرئيسية
+    private ArrayList<Expert> listeAffichee;
+
+    // 10. المحول الوحيد طوال دورة حياة النشاط المسؤول عن عرض صفوف الخبراء
+    private ExpertAdapter expertAdapter;
+
+    // 11. مراجع عناصر الواجهة الرئيسية في الشاشة الأولى
+    private ListView lvExperts;
+    private CheckBox cbDisponibles;
+    private TextView tvCompteur;
+    private TextView tvListeVide;
+
+    // 12. مؤشر منطقي يحدد انتهاء مدة حركة شعار البداية للسماح بالانتقال إلى الواجهة الرئيسية
     private volatile boolean animationSplashTerminee = false;
 
-    // 10. معالج ومهمة مؤجلة لإغلاق شاشة البداية فور انتهاء حركة الشعار دون أي حظر للخيط الرئيسي
+    // 13. معالج ومهمة مؤجلة لإغلاق شاشة البداية فور انتهاء حركة الشعار دون أي حظر للخيط الرئيسي
     private Handler gestionnaireSplash;
     private Runnable tacheFinSplash;
 
-    /** 11. دالة إنشاء النشاط وتثبيت شاشة البداية وتحميل القائمة المرجعية للخبراء */
+    /** 14. دالة إنشاء النشاط وتثبيت شاشة البداية وتحميل القائمة وربط المحول الوحيد */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // 12. تثبيت شاشة البداية الرسمية للنظام وجوباً قبل استدعاء دالة الأب
+        // 15. تثبيت شاشة البداية الرسمية للنظام وجوباً قبل استدعاء دالة الأب
         SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
 
         super.onCreate(savedInstanceState);
 
-        // 13. التحقق من إعادة إنشاء النشاط أو تعطيل الحركات على الجهاز لتفادي أي تأخير أو حركة غير مرغوبة
+        // 16. التحقق من إعادة إنشاء النشاط أو تعطيل الحركات على الجهاز لتفادي أي تأخير أو حركة غير مرغوبة
         final boolean estRecreation = (savedInstanceState != null);
         final boolean animationsActives = AnimationHelper.animationsActivees(this);
         if (estRecreation || !animationsActives) {
-            // 14. إنهاء شاشة البداية فوراً عند إعادة إنشاء النشاط أو عند تعطيل الحركات في النظام
+            // 17. إنهاء شاشة البداية فوراً عند إعادة إنشاء النشاط أو عند تعطيل الحركات في النظام
             animationSplashTerminee = true;
         } else {
-            // 15. إبقاء شاشة البداية ظاهرة فقط ريثما تكتمل حركة الشعار دون محاكاة أي تحميل وهمي
+            // 18. إبقاء شاشة البداية ظاهرة فقط ريثما تكتمل حركة الشعار دون محاكاة أي تحميل وهمي
             splashScreen.setKeepOnScreenCondition(() -> !animationSplashTerminee);
             gestionnaireSplash = new Handler(Looper.getMainLooper());
             tacheFinSplash = () -> animationSplashTerminee = true;
             gestionnaireSplash.postDelayed(tacheFinSplash, DUREE_ANIMATION_SPLASH_MS);
         }
 
-        // 16. إعداد حركة خروج مخصصة لشاشة البداية بتكبير الشعار وتلاشي الخلفية
+        // 19. إعداد حركة خروج مخصصة لشاشة البداية بتكبير الشعار وتلاشي الخلفية
         splashScreen.setOnExitAnimationListener(provider -> {
-            // 17. إزالة شاشة البداية مباشرة عند إعادة الإنشاء أو عند تعطيل الحركات على الجهاز
+            // 20. إزالة شاشة البداية مباشرة عند إعادة الإنشاء أو عند تعطيل الحركات على الجهاز
             if (estRecreation || !animationsActives) {
                 provider.remove();
                 return;
             }
 
-            // 18. استخراج عرض الخلفية ومحاولة استخراج عرض الشعار بأمان لتفادي الأخطاء في بعض إصدارات النظام
+            // 21. استخراج عرض الخلفية ومحاولة استخراج عرض الشعار بأمان لتفادي الأخطاء في بعض إصدارات النظام
             View vueFond = provider.getView();
             View vueIcone = null;
             try {
@@ -91,15 +107,15 @@ public class MainActivity extends AppCompatActivity {
                 vueIcone = null;
             }
 
-            // 19. تحضير حركة تلاشي خلفية شاشة البداية مع تأخير بسيط لبداية سلسة
+            // 22. تحضير حركة تلاشي خلفية شاشة البداية مع تأخير بسيط لبداية سلسة
             ObjectAnimator animFondAlpha = ObjectAnimator.ofFloat(vueFond, View.ALPHA, 1f, 0f);
             animFondAlpha.setStartDelay(DECALAGE_FOND_SORTIE_MS);
             animFondAlpha.setDuration(DUREE_FONDU_FOND_MS);
 
-            // 20. تجميع حركات الخروج في مجموعة واحدة متزامنة
+            // 23. تجميع حركات الخروج في مجموعة واحدة متزامنة
             AnimatorSet ensembleSortie = new AnimatorSet();
             if (vueIcone != null) {
-                // 21. تحريك الشعار بالتكبير والاختفاء باستخدام منحنى تسارع استباقي سلس
+                // 24. تحريك الشعار بالتكبير والاختفاء باستخدام منحنى تسارع استباقي سلس
                 ObjectAnimator animScaleX = ObjectAnimator.ofFloat(vueIcone, View.SCALE_X, 1f, FACTEUR_ZOOM_SORTIE);
                 ObjectAnimator animScaleY = ObjectAnimator.ofFloat(vueIcone, View.SCALE_Y, 1f, FACTEUR_ZOOM_SORTIE);
                 ObjectAnimator animIconeAlpha = ObjectAnimator.ofFloat(vueIcone, View.ALPHA, 1f, 0f);
@@ -114,14 +130,14 @@ public class MainActivity extends AppCompatActivity {
 
                 ensembleSortie.playTogether(animScaleX, animScaleY, animIconeAlpha, animFondAlpha);
             } else {
-                // 22. في حال غياب عرض الشعار نكتفي بتلاشي الخلفية فقط ثم الإزالة
+                // 25. في حال غياب عرض الشعار نكتفي بتلاشي الخلفية فقط ثم الإزالة
                 ensembleSortie.play(animFondAlpha);
             }
 
-            // 23. ضمان استدعاء دالة إزالة شاشة البداية مرة واحدة عند انتهاء الحركة أو إلغائها
+            // 26. ضمان استدعاء دالة إزالة شاشة البداية مرة واحدة عند انتهاء الحركة أو إلغائها
             final boolean[] dejaRetire = {false};
             ensembleSortie.addListener(new AnimatorListenerAdapter() {
-                /** 24. إزالة شاشة البداية فور انتهاء حركة الخروج */
+                /** 27. إزالة شاشة البداية فور انتهاء حركة الخروج */
                 @Override
                 public void onAnimationEnd(@NonNull Animator animation) {
                     if (!dejaRetire[0]) {
@@ -130,7 +146,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
 
-                /** 25. إزالة شاشة البداية إذا تم إلغاء الحركة لضمان عدم بقاء الشاشة عالقة */
+                /** 28. إزالة شاشة البداية إذا تم إلغاء الحركة لضمان عدم بقاء الشاشة عالقة */
                 @Override
                 public void onAnimationCancel(@NonNull Animator animation) {
                     if (!dejaRetire[0]) {
@@ -140,17 +156,33 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
 
-            // 26. تشغيل حركة خروج شاشة البداية
+            // 29. تشغيل حركة خروج شاشة البداية
             ensembleSortie.start();
         });
 
-        // 27. ربط النشاط بملف التصميم الرئيسي
+        // 30. ربط النشاط بملف التصميم الرئيسي واستخراج عناصر الواجهة
         setContentView(R.layout.activity_main);
+        cbDisponibles = findViewById(R.id.cbDisponibles);
+        tvCompteur = findViewById(R.id.tvCompteur);
+        lvExperts = findViewById(R.id.lvExperts);
+        tvListeVide = findViewById(R.id.tvListeVide);
 
-        // 28. تحميل قائمة الخبراء الكاملة من مصدر البيانات الثابت
+        // 31. تحميل قائمة الخبراء الكاملة من مصدر البيانات الثابت ثم إنشاء نسخة العرض
         listeComplete = ExpertData.chargerExperts();
+        listeAffichee = new ArrayList<>(listeComplete);
 
-        // 29. حساب عدد الخبراء المتاحين وعدد حالات غير المتاح ذي التعريفة الأكبر من 50 ديناراً
+        // 32. إنشاء النسخة الوحيدة من المحول في المشروع بأكمله وربطها بقائمة العرض وعرض الفراغ
+        expertAdapter = new ExpertAdapter(this, listeAffichee);
+        lvExperts.setAdapter(expertAdapter);
+        lvExperts.setEmptyView(tvListeVide);
+
+        // 33. تحديث نص العداد ليعرض العدد الأولي للخبراء الظاهرين
+        mettreAJourCompteur();
+
+        // 34. TODO الجزء 3: إضافة مستمع خانة التصفية لتحديث القائمة عبر المحول نفسه دون إعادة إنشائه
+        // 35. TODO الجزء 3: إضافة مستمع النقر على سطر الخبير لفتح شاشة التفاصيل عبر نية صريحة
+
+        // 36. حساب عدد الخبراء المتاحين وعدد حالات غير المتاح ذي التعريفة الأكبر من 50 ديناراً
         int nbDisponibles = 0;
         int nbIndisponiblesEtChers = 0;
         for (Expert expert : listeComplete) {
@@ -162,7 +194,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // 30. طباعة ملخص التحقق في سجل التصحيح للتأكد من سلامة البيانات وحالات الاختبار
+        // 37. طباعة ملخص التحقق في سجل التصحيح للتأكد من سلامة البيانات وحالات الاختبار
         Log.d(
                 TAG_DEBUG,
                 "Chargement : "
@@ -175,7 +207,13 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /** 31. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
+    /** 38. تحديث نص عداد الخبراء المعروضين حالياً في القائمة */
+    private void mettreAJourCompteur() {
+        int nbAffiches = expertAdapter.getCount();
+        tvCompteur.setText(getResources().getQuantityString(R.plurals.compteur_experts, nbAffiches, nbAffiches));
+    }
+
+    /** 39. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
     @Override
     protected void onDestroy() {
         super.onDestroy();
