@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Layout moderne mta3 kol star (ligne) fi ListView mta3 les experts -->
+<!-- Layout epure w professionnel mta3 kol star (ligne) fi ListView -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:descendantFocusability="blocksDescendants"
-    android:paddingHorizontal="14dp"
+    android:paddingHorizontal="16dp"
     android:paddingVertical="5dp">
 
-    <!-- Carte Material 3 (clickable=false bech ListView tched el clic mrigla) -->
+    <!-- Carte Material 3 sobre (clickable=false bech ListView tched el clic mrigla) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardLigneExpert"
         android:layout_width="match_parent"
@@ -16,8 +16,8 @@
         android:clickable="false"
         android:focusable="false"
         app:cardBackgroundColor="@color/bg_card_default"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="2.5dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1.5dp"
         app:strokeColor="@color/stroke_card_default"
         app:strokeWidth="1dp">
 
@@ -26,56 +26,43 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingVertical="13dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="13dp">
+            android:padding="15dp">
 
-            <!-- Barre verticale d'accentuation (khadhra ken disponible, 7amra ken indisponible) -->
-            <View
-                android:id="@+id/viewAccentDispo"
-                android:layout_width="4dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="10dp"
-                android:background="@color/status_green" />
-
-            <!-- Conteneur squircle mta3 icone el specialite (ImageView obligatoire) -->
+            <!-- Icone mta3 el specialite (ImageView obligatoire) -->
             <FrameLayout
                 android:id="@+id/containerIcone"
-                android:layout_width="54dp"
-                android:layout_height="54dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="@drawable/bg_icon_container">
 
                 <ImageView
                     android:id="@+id/ivSpecialiteIcone"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/ic_plombier" />
             </FrameLayout>
 
-            <!-- Bloc fi el wast: isem l'expert en gras + specialite + pastille disponibilite -->
+            <!-- Isem l'expert en gras + specialite + pastille disponibilite -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
+                android:layout_marginHorizontal="14dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <!-- Isem l'expert en gras kima matloub fi l'enonce -->
                 <TextView
                     android:id="@+id/tvExpertNom"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
                     android:maxLines="1"
                     android:text="Youssef Kammoun"
                     android:textColor="@color/text_primary"
-                    android:textSize="16sp"
+                    android:textSize="15.5sp"
                     android:textStyle="bold" />
 
-                <!-- Specialite mta3 l'expert -->
                 <TextView
                     android:id="@+id/tvExpertSpecialite"
                     android:layout_width="wrap_content"
@@ -87,17 +74,13 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
-                <!-- Indicateur visuel mta3 disponibilite: pastille khadhra walla 7amra + statut -->
+                <!-- Pastille verte ken disponible, rouge sinon -->
                 <LinearLayout
-                    android:id="@+id/layoutBadgeDisponibilite"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
-                    android:background="@drawable/bg_badge_disponible"
+                    android:layout_marginTop="6dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="9dp"
-                    android:paddingVertical="3dp">
+                    android:orientation="horizontal">
 
                     <View
                         android:id="@+id/viewPastilleDisponibilite"
@@ -112,42 +95,23 @@
                         android:layout_marginStart="6dp"
                         android:text="@string/statut_disponible"
                         android:textColor="@color/status_green"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Bloc 3al limin: badge tarif horaire (ex: 45 DT/h) + bouton fleche circulaire -->
-            <LinearLayout
+            <!-- Tarif horaire (ex: 45 DT/h) -->
+            <TextView
+                android:id="@+id/tvExpertTarif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="end|center_vertical"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvExpertTarif"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_tarif_pill_default"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="5dp"
-                    android:text="45 DT/h"
-                    android:textColor="@color/tarif_default"
-                    android:textSize="13.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvVoirFiche"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="7dp"
-                    android:background="@drawable/bg_chevron_circle"
-                    android:gravity="center"
-                    android:text="›"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:background="@drawable/bg_tarif_pill_default"
+                android:paddingHorizontal="11dp"
+                android:paddingVertical="6dp"
+                android:text="45 DT/h"
+                android:textColor="@color/tarif_default"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
