@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. خلفية شارة عدم التوفر بشكل مستطيل بزوايا دائرية ولون أحمر -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 2. تدوير زوايا الشارة بمقدار 16 وحدة مستقلة عن الكثافة -->
+    <corners android:radius="16dp" />
+    <!-- 3. تعبئة الشارة بلون عدم التوفر الأحمر -->
+    <solid android:color="@color/rouge_indisponible" />
+</shape>

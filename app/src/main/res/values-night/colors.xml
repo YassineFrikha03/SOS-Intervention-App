@@ -3,4 +3,9 @@
 <resources>
     <!-- 2. لون خلفية شاشة البداية بدرجة حمراء داكنة مناسبة للوضع الليلي -->
     <color name="splash_fond">#8E1B1B</color>
+
+    <!-- 3. ألوان بطاقات ونصوص شاشة التفاصيل لضمان القراءة الواضحة في الوضع الليلي -->
+    <color name="detail_carte_fond">#1E1E1E</color>
+    <color name="detail_texte_principal">#F5F5F5</color>
+    <color name="detail_texte_secondaire">#BDBDBD</color>
 </resources>

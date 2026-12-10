@@ -1,33 +1,50 @@
 package com.example.sosintervention;
 
 import android.content.Intent;
+import android.graphics.Paint;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
+import com.example.sosintervention.model.Expert;
 import com.example.sosintervention.utils.ExtraKeys;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.Locale;
 
-/** 1. شاشة تفاصيل الخبير المؤقتة للتحقق من استقبال جميع البيانات والترتيب بدقة */
+/** 1. شاشة بطاقة التدخل الكاملة للخبير مع الإجراءات السريعة عبر النوايا الضمنية الآمنة */
 public class DetailActivity extends AppCompatActivity {
 
-    // 2. وسم السجلات المستخدم للتحقق من استقبال البيانات الإضافية
+    // 2. وسم السجلات المستخدم للتحقق من استقبال البيانات الإضافية وتتبع الأخطاء
     private static final String TAG_DEBUG = "SOS_DEBUG";
 
-    /** 3. دالة إنشاء شاشة التفاصيل وقراءة جميع البيانات المستلمة عبر ثوابت المفاتيح */
+    // 3. كائن الخبير المعاد بناؤه محلياً من الحقول المستلمة لإعادة استخدام منطق النموذج دون تكرار
+    private Expert expert;
+
+    // 4. ترتيب الخبير والعدد الإجمالي ضمن القائمة المعروضة في الشاشة الرئيسية
+    private int position;
+    private int total;
+
+    // 5. أزرار الإجراءات السريعة الثلاثة التي تبقى مفعلة دائماً حتى لغير المتاحين
+    private MaterialButton btnAppeler;
+    private MaterialButton btnLocaliser;
+    private MaterialButton btnDevis;
+
+    /** 6. دالة إنشاء شاشة التفاصيل وقراءة الحقول الإحدى عشرة وبناء البطاقة الكاملة */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // 4. ربط النشاط بملف التصميم المؤقت لشاشة التفاصيل
+        // 7. ربط النشاط بملف التصميم النهائي لبطاقة الخبير
         setContentView(R.layout.activity_detail);
 
-        // 5. التحقق من وجود النية ومفتاح اسم الخبير كحارس أمان قبل العرض
+        // 8. التحقق من وجود النية ومفتاح اسم الخبير كحارس أمان قبل متابعة العرض
         Intent intent = getIntent();
         String nom = (intent != null) ? intent.getStringExtra(ExtraKeys.KEY_NOM) : null;
         if (intent == null || nom == null) {
@@ -36,7 +53,7 @@ public class DetailActivity extends AppCompatActivity {
             return;
         }
 
-        // 6. قراءة بقية البيانات الإضافية الأحد عشر بنفس الثوابت وبقيم افتراضية آمنة
+        // 9. قراءة الحقول المستلمة حقلاً بحقل عبر مفاتيح البادئة الموحدة وبقيم افتراضية آمنة
         String specialite = intent.getStringExtra(ExtraKeys.KEY_SPECIALITE);
         double tarif = intent.getDoubleExtra(ExtraKeys.KEY_TARIF, 0.0);
         String telephone = intent.getStringExtra(ExtraKeys.KEY_TELEPHONE);
@@ -45,34 +62,11 @@ public class DetailActivity extends AppCompatActivity {
         double longitude = intent.getDoubleExtra(ExtraKeys.KEY_LONGITUDE, 0.0);
         boolean estDisponible = intent.getBooleanExtra(ExtraKeys.KEY_DISPONIBLE, false);
         int iconeResId = intent.getIntExtra(ExtraKeys.KEY_ICONE, 0);
-        int position = intent.getIntExtra(ExtraKeys.KEY_POSITION, 0);
-        int total = intent.getIntExtra(ExtraKeys.KEY_TOTAL, 0);
+        position = intent.getIntExtra(ExtraKeys.KEY_POSITION, 0);
+        total = intent.getIntExtra(ExtraKeys.KEY_TOTAL, 0);
 
-        // 7. تهيئة شريط الإجراءات العلوي بعنوان اسم الخبير وزر الرجوع
-        ActionBar actionBar = getSupportActionBar();
-        if (actionBar != null) {
-            actionBar.setTitle(nom);
-            actionBar.setDisplayHomeAsUpEnabled(true);
-        }
-
-        // 8. استخراج عناصر الواجهة المؤقتة لعرض الأيقونة والترتيب وتفاصيل التحقق
-        ImageView ivDetailIcone = findViewById(R.id.ivDetailIcone);
-        TextView tvRang = findViewById(R.id.tvRang);
-        TextView tvDebugExtras = findViewById(R.id.tvDebugExtras);
-
-        // 9. تعيين أيقونة التخصص فقط إذا كان معرف المورد صالحاً وغير صفري
-        if (iconeResId != 0) {
-            ivDetailIcone.setImageResource(iconeResId);
-        }
-
-        // 10. عرض الترتيب باستخدام الصيغة المعرفة في ملف النصوص
-        tvRang.setText(getString(R.string.format_rang, position, total));
-
-        // 11. تنسيق نص التحقق المؤقت لعرض كافة القيم المستقبَلة للمستخدم
-        String etatTexte = getString(estDisponible ? R.string.cd_disponible : R.string.cd_indisponible);
-        String texteDebug = String.format(
-                Locale.US,
-                getString(R.string.format_debug_extras),
+        // 10. تصل البيانات حقلاً بحقل وفق شروط المشروع ثم نعيد بناء كائن الخبير محلياً لإعادة استخدام دوال النموذج
+        expert = new Expert(
                 nom,
                 specialite != null ? specialite : "",
                 tarif,
@@ -80,34 +74,97 @@ public class DetailActivity extends AppCompatActivity {
                 email != null ? email : "",
                 latitude,
                 longitude,
-                etatTexte,
-                iconeResId,
-                position,
-                total
+                estDisponible,
+                iconeResId
         );
-        tvDebugExtras.setText(texteDebug);
 
-        // 12. طباعة جميع القيم الإحدى عشرة المستلمة في سجل التصحيح للتحقق من أنواعها ودقتها
+        // 11. تهيئة شريط الإجراءات العلوي بعنوان اسم الخبير وزر الرجوع
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setTitle(expert.getNom());
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+
+        // 12. طباعة جميع القيم الإحدى عشرة المستلمة في سجل التصحيح للتحقق من سلامة النقل
         Log.d(
                 TAG_DEBUG,
                 "DetailActivity extras => "
-                        + "nom=" + nom
-                        + " | specialite=" + specialite
-                        + " | tarif=" + tarif
-                        + " | telephone=" + telephone
-                        + " | email=" + email
-                        + " | lat=" + latitude
-                        + " | lng=" + longitude
-                        + " | disponible=" + estDisponible
-                        + " | icone=" + iconeResId
+                        + "nom=" + expert.getNom()
+                        + " | specialite=" + expert.getSpecialite()
+                        + " | tarif=" + expert.getTarifHoraire()
+                        + " | telephone=" + expert.getTelephone()
+                        + " | email=" + expert.getEmail()
+                        + " | lat=" + expert.getLatitude()
+                        + " | lng=" + expert.getLongitude()
+                        + " | disponible=" + expert.isEstDisponible()
+                        + " | icone=" + expert.getIconeResId()
                         + " | position=" + position
                         + " | total=" + total
         );
 
-        // 13. TODO الجزء 4: تصميم البطاقة النهائية وإضافة أزرار الاتصال وتحديد الموقع وطلب عرض السعر عبر النوايا الضمنية
+        // 13. ربط عناصر الواجهة وتعبئة بطاقة التدخل بكافة بيانات الخبير
+        afficherFicheExpert();
     }
 
-    /** 14. إنهاء شاشة التفاصيل عند الضغط على زر الرجوع في الشريط العلوي للحفاظ على حالة التصفية في الشاشة الرئيسية دون إعادة إنشائها */
+    /** 14. تعبئة جميع مكونات البطاقة بما في ذلك الشارة والتعريفة الشرطية والإحداثيات الجغرافية */
+    private void afficherFicheExpert() {
+        ImageView ivIconeDetail = findViewById(R.id.ivIconeDetail);
+        TextView tvNomDetail = findViewById(R.id.tvNomDetail);
+        TextView tvSpecialiteDetail = findViewById(R.id.tvSpecialiteDetail);
+        TextView tvRang = findViewById(R.id.tvRang);
+        TextView tvBadgeDispo = findViewById(R.id.tvBadgeDispo);
+        TextView tvTarifDetail = findViewById(R.id.tvTarifDetail);
+        TextView tvMentionTarif = findViewById(R.id.tvMentionTarif);
+        TextView tvTelephoneDetail = findViewById(R.id.tvTelephoneDetail);
+        TextView tvEmailDetail = findViewById(R.id.tvEmailDetail);
+        TextView tvGpsDetail = findViewById(R.id.tvGpsDetail);
+        btnAppeler = findViewById(R.id.btnAppeler);
+        btnLocaliser = findViewById(R.id.btnLocaliser);
+        btnDevis = findViewById(R.id.btnDevis);
+
+        // 15. عرض أيقونة التخصص فقط إذا كان معرف المورد صالحاً
+        if (expert.getIconeResId() != 0) {
+            ivIconeDetail.setImageResource(expert.getIconeResId());
+        }
+
+        // 16. عرض الاسم والتخصص وترتيب المتدخل في القائمة المعروضة
+        tvNomDetail.setText(expert.getNom());
+        tvSpecialiteDetail.setText(expert.getSpecialite());
+        tvRang.setText(getString(R.string.format_rang, position, total));
+
+        // 17. تهيئة شارة التوفر الخضراء أو الحمراء حسب حالة الخبير
+        if (expert.isEstDisponible()) {
+            tvBadgeDispo.setText(R.string.badge_disponible);
+            tvBadgeDispo.setBackgroundResource(R.drawable.badge_disponible);
+        } else {
+            tvBadgeDispo.setText(R.string.badge_indisponible);
+            tvBadgeDispo.setBackgroundResource(R.drawable.badge_indisponible);
+        }
+
+        // 18. عرض التعريفة المنسقة وتطبيق التلوين الأحمر والتشطيب والملاحظة إذا كان غير متاح وسعره يفوق 50 ديناراً
+        tvTarifDetail.setText(expert.getTarifFormate());
+        if (expert.estIndisponibleEtCher()) {
+            tvTarifDetail.setTextColor(ContextCompat.getColor(this, R.color.rouge_tarif));
+            tvTarifDetail.setPaintFlags(tvTarifDetail.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            tvMentionTarif.setVisibility(View.VISIBLE);
+        } else {
+            tvTarifDetail.setTextColor(ContextCompat.getColor(this, R.color.detail_texte_principal));
+            tvTarifDetail.setPaintFlags(tvTarifDetail.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
+            tvMentionTarif.setVisibility(View.GONE);
+        }
+
+        // 19. عرض رقم الهاتف والبريد الإلكتروني والإحداثيات الجغرافية بنقطة عشرية قياسية
+        tvTelephoneDetail.setText(expert.getTelephone());
+        tvEmailDetail.setText(expert.getEmail());
+        tvGpsDetail.setText(String.format(
+                Locale.US,
+                "%.5f, %.5f",
+                expert.getLatitude(),
+                expert.getLongitude()
+        ));
+    }
+
+    /** 20. إنهاء شاشة التفاصيل عند الضغط على زر الرجوع في الشريط العلوي للحفاظ على حالة التصفية في الشاشة الرئيسية */
     @Override
     public boolean onSupportNavigateUp() {
         finish();

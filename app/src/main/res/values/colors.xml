@@ -22,7 +22,12 @@
     <color name="texte_principal">#212121</color>
     <color name="texte_secondaire">#757575</color>
 
-    <!-- 7. ألوان تظليل أيقونات التخصصات المختلفة -->
+    <!-- 7. ألوان بطاقات ونصوص شاشة التفاصيل المتوافقة مع الوضعين النهاري والليلي -->
+    <color name="detail_carte_fond">#FFFFFF</color>
+    <color name="detail_texte_principal">#212121</color>
+    <color name="detail_texte_secondaire">#616161</color>
+
+    <!-- 8. ألوان تظليل أيقونات التخصصات المختلفة -->
     <color name="icone_plombier">#1976D2</color>
     <color name="icone_serrurier">#F57C00</color>
     <color name="icone_electricien">#F9A825</color>
