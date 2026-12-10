@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف لوحة الألوان الكاملة للوضع النهاري لتطبيق SOS Intervention -->
+<resources>
+    <!-- 2. الألوان الأساسية القياسية -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 3. الألوان الرئيسية لهوية التطبيق وتدرج الترويسة وشاشة البداية -->
+    <color name="couleur_primaire">#E53935</color>
+    <color name="couleur_primaire_fonce">#B71C1C</color>
+    <color name="couleur_primaire_foncee">#B71C1C</color>
+    <color name="degrade_debut">#E53935</color>
+    <color name="degrade_fin">#FF7043</color>
+    <color name="couleur_accent">#FFB300</color>
+    <color name="splash_fond">#E53935</color>
+
+    <!-- 4. ألوان الخلفيات والبطاقات والحدود في الوضع النهاري -->
+    <color name="fond_ecran">#F5F6FA</color>
+    <color name="surface_carte">#FFFFFF</color>
+    <color name="contour_carte">#E6E8EF</color>
+    <color name="detail_carte_fond">#FFFFFF</color>
+
+    <!-- 5. ألوان النصوص الرئيسية والثانوية وعناصر التمييز -->
+    <color name="texte_principal">#1C1E26</color>
+    <color name="texte_secondaire">#5F6472</color>
+    <color name="texte_sur_primaire">#FFFFFF</color>
+    <color name="detail_texte_principal">#1C1E26</color>
+    <color name="detail_texte_secondaire">#5F6472</color>
+
+    <!-- 6. ألوان حالة التوفر وقاعدة السطر الرمادي الفاتح والتعريفة الحمراء المشطوبة -->
+    <color name="gris_clair_ligne">#E0E0E0</color>
+    <color name="rouge_tarif">#D32F2F</color>
+    <color name="vert_disponible">#2E7D32</color>
+    <color name="rouge_indisponible">#C62828</color>
+
+    <!-- 7. ألوان الشارات الشفافة وزخارف الشعار والأمواج -->
+    <color name="puce_compteur_fond">#26FFB300</color>
+    <color name="puce_rang_fond">#33FFFFFF</color>
+    <color name="onde_blanche_interne">#D9FFFFFF</color>
+    <color name="onde_blanche_externe">#8CFFFFFF</color>
+    <color name="motif_lanceur_discret">#14FFFFFF</color>
+
+    <!-- 8. ألوان التخصصات العشرة المستخدمة في التمييز البصري للبطاقات وترويسة التفاصيل -->
+    <color name="specialite_plombier">#1E88E5</color>
+    <color name="specialite_serrurier">#FFB300</color>
+    <color name="specialite_electricien">#FBC02D</color>
+    <color name="specialite_cafe">#8D6E63</color>
+    <color name="specialite_telecom">#7E57C2</color>
+    <color name="specialite_vitrier">#00ACC1</color>
+    <color name="specialite_chauffagiste">#FB8C00</color>
+    <color name="specialite_climatisation">#4FC3F7</color>
+    <color name="specialite_electromenager">#26A69A</color>
+    <color name="specialite_menuisier">#A1887F</color>
+    <color name="specialite_defaut">#E53935</color>
+
+    <!-- 9. ألوان تظليل الأيقونات الموروثة لضمان التوافق الكامل مع الموارد السابقة -->
+    <color name="icone_plombier">#1E88E5</color>
+    <color name="icone_serrurier">#FFB300</color>
+    <color name="icone_electricien">#FBC02D</color>
+    <color name="icone_cafe">#8D6E63</color>
+    <color name="icone_telecom">#7E57C2</color>
+    <color name="icone_vitrier">#00ACC1</color>
+    <color name="icone_chauffagiste">#FB8C00</color>
+    <color name="icone_climatisation">#4FC3F7</color>
+    <color name="icone_electromenager">#26A69A</color>
+    <color name="icone_menuisier">#A1887F</color>
+</resources>

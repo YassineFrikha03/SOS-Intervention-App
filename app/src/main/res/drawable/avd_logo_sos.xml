@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. شعار متجهي متحرك يحاكي نبض صفارة الطوارئ بمدة إجمالية قدرها 1000 ميلي ثانية -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/ic_logo_sos">
+
+    <!-- 2. تحريك مجموعة الشعار المركزي بتكبير وتصغير متناوب يكرر نبضتين كاملتين -->
+    <target android:name="groupe_logo">
+        <aapt:attr name="android:animation">
+            <!-- 3. مجموعة متزامنة لتحريك المقياس الأفقي والعمودي للشعار -->
+            <set android:ordering="together">
+                <!-- 4. نبض المقياس الأفقي من 1.0 إلى 1.12 ثم العودة إلى 1.0 مرتين -->
+                <objectAnimator
+                    android:duration="250"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:repeatCount="3"
+                    android:repeatMode="reverse"
+                    android:valueFrom="1.0"
+                    android:valueTo="1.12"
+                    android:valueType="floatType" />
+
+                <!-- 5. نبض المقياس العمودي من 1.0 إلى 1.12 ثم العودة إلى 1.0 مرتين -->
+                <objectAnimator
+                    android:duration="250"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:repeatCount="3"
+                    android:repeatMode="reverse"
+                    android:valueFrom="1.0"
+                    android:valueTo="1.12"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 6. تحريك مجموعة الموجات بتوسع طفيف متزامن مع نبض الشعار -->
+    <target android:name="groupe_ondes">
+        <aapt:attr name="android:animation">
+            <!-- 7. مجموعة متزامنة لتوسيع الموجات أفقياً وعمودياً -->
+            <set android:ordering="together">
+                <!-- 8. تمدد المقياس الأفقي للموجات بالتزامن مع النبض -->
+                <objectAnimator
+                    android:duration="250"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:repeatCount="3"
+                    android:repeatMode="reverse"
+                    android:valueFrom="0.94"
+                    android:valueTo="1.14"
+                    android:valueType="floatType" />
+
+                <!-- 9. تمدد المقياس العمودي للموجات بالتزامن مع النبض -->
+                <objectAnimator
+                    android:duration="250"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:repeatCount="3"
+                    android:repeatMode="reverse"
+                    android:valueFrom="0.94"
+                    android:valueTo="1.14"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 10. تحريك شفافية خط الموجة الداخلية بين الاختفاء والظهور المتزامن -->
+    <target android:name="onde_interne">
+        <aapt:attr name="android:animation">
+            <!-- 11. تغير شفافية الموجة الداخلية من 0 إلى 0.95 ثم إلى 0 مرتين -->
+            <objectAnimator
+                android:duration="250"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="strokeAlpha"
+                android:repeatCount="3"
+                android:repeatMode="reverse"
+                android:valueFrom="0.0"
+                android:valueTo="0.95"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <!-- 12. تحريك شفافية خط الموجة الخارجية بين الاختفاء والظهور المتزامن -->
+    <target android:name="onde_externe">
+        <aapt:attr name="android:animation">
+            <!-- 13. تغير شفافية الموجة الخارجية من 0 إلى 0.65 ثم إلى 0 مرتين -->
+            <objectAnimator
+                android:duration="250"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="strokeAlpha"
+                android:repeatCount="3"
+                android:repeatMode="reverse"
+                android:valueFrom="0.0"
+                android:valueTo="0.65"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+</animated-vector>

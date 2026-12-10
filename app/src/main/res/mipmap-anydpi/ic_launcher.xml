@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. أيقونة بديلة متجهية للأجهزة التي تعمل بإصدار أندرويد 24 و 25 تجمع الخلفية المتدرجة والشعار الأبيض -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 2. خلفية دائرية بتدرج قطري للأجهزة الأقدم من أندرويد 8 -->
+    <path android:pathData="M54,6 A48,48 0 1,1 54,102 A48,48 0 1,1 54,6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="102"
+                android:endY="102"
+                android:startX="6"
+                android:startY="6"
+                android:type="linear">
+                <item
+                    android:color="@color/degrade_debut"
+                    android:offset="0.0" />
+                <item
+                    android:color="@color/degrade_fin"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3. موجتا صفارة الإنذار فوق المنزل -->
+    <path
+        android:pathData="M47.6,31.4 A9,9 0 0,1 60.4,31.4"
+        android:strokeColor="@color/onde_blanche_interne"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:pathData="M44.1,27.2 A14,14 0 0,1 63.9,27.2"
+        android:strokeColor="@color/onde_blanche_externe"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.1" />
+
+    <!-- 4. شكل المنزل الأبيض العصري في الوسط -->
+    <path
+        android:fillColor="@color/texte_sur_primaire"
+        android:pathData="M54,36 L33,53 L38,53 L38,73 C38,75.8 40.2,78 43,78 L65,78 C67.8,78 70,75.8 70,73 L70,53 L75,53 Z" />
+
+    <!-- 5. مفتاح الصيانة داخل المنزل -->
+    <group
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:translateX="44.2"
+        android:translateY="51.5">
+        <path
+            android:fillColor="@color/degrade_debut"
+            android:pathData="M22.7,19l-9.1,-9.1c0.9,-2.3 0.4,-5 -1.5,-6.9 -2,-2 -5,-2.4 -7.4,-1.3L9,6 6,9 1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1c1.9,1.9 4.6,2.4 6.9,1.5l9.1,9.1c0.4,0.4 1,0.4 1.4,0l2.3,-2.3c0.5,-0.4 0.5,-1.1 0.1,-1.4z" />
+    </group>
+
+</vector>

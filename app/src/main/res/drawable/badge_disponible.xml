@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. خلفية شارة التوفر بشكل مستطيل بزوايا دائرية ولون أخضر -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 2. تدوير زوايا الشارة بمقدار 16 وحدة مستقلة عن الكثافة -->
+    <corners android:radius="16dp" />
+    <!-- 3. تعبئة الشارة بلون التوفر الأخضر -->
+    <solid android:color="@color/vert_disponible" />
+</shape>

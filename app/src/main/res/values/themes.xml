@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف السمات الرئيسي للوضع النهاري لتطبيق SOS Intervention -->
+<resources>
+    <!-- 2. السمة الأساسية المعتمدة على Material 3 دون شريط إجراءات افتراضي لاستخدام شريط أدوات مخصص -->
+    <style name="Base.Theme.SOSIntervention" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 3. تعيين أدوار الألوان الرئيسية والثانوية والسطوح -->
+        <item name="colorPrimary">@color/couleur_primaire</item>
+        <item name="colorOnPrimary">@color/texte_sur_primaire</item>
+        <item name="colorPrimaryVariant">@color/couleur_primaire_fonce</item>
+        <item name="colorSecondary">@color/couleur_accent</item>
+        <item name="colorOnSecondary">@color/texte_principal</item>
+        <item name="colorSurface">@color/surface_carte</item>
+        <item name="colorOnSurface">@color/texte_principal</item>
+        <item name="android:colorBackground">@color/fond_ecran</item>
+        <item name="android:windowBackground">@color/fond_ecran</item>
+        <item name="colorError">@color/rouge_indisponible</item>
+
+        <!-- 4. تعيين ألوان شريط الحالة وشريط التنقل لتتناسق مع الترويسة الحمراء والخلفية النهارية -->
+        <item name="android:statusBarColor">@color/couleur_primaire_fonce</item>
+        <item name="android:navigationBarColor">@color/fond_ecran</item>
+
+        <!-- 5. تفعيل انتقالات العناصر المشتركة بين الأنشطة -->
+        <item name="android:windowActivityTransitions">true</item>
+    </style>
+
+    <!-- 6. السمة النهائية المطبقة على التطبيق بعد انتهاء شاشة البداية -->
+    <style name="Theme.SOSIntervention" parent="Base.Theme.SOSIntervention" />
+
+    <!-- 7. سمة شاشة البداية الرسمية للنظام مع الشعار المتحرك والانتقال السلس نحو السمة الرئيسية -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- 8. تعيين لون خلفية شاشة البداية المتكيف مع الوضع النهاري والليلي -->
+        <item name="windowSplashScreenBackground">@color/splash_fond</item>
+        <!-- 9. تعيين الشعار المتجهي المتحرك المعروض وسط شاشة البداية -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_logo_sos</item>
+        <!-- 10. تعيين مدة حركة الشعار بما لا يتجاوز ثانية واحدة -->
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <!-- 11. تعيين السمة الفعلية التي ينتقل إليها النشاط فور انتهاء شاشة البداية -->
+        <item name="postSplashScreenTheme">@style/Theme.SOSIntervention</item>
+    </style>
+
+    <!-- 12. نمط تلاشي ناعم للنافذة عند تبديل المظهر بين الوضع النهاري والوضع الليلي -->
+    <style name="AnimationFonduTheme" parent="@android:style/Animation.Activity">
+        <!-- 13. حركة ظهور متلاشية عند إعادة إنشاء النشاط بالمظهر الجديد -->
+        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
+        <!-- 14. حركة اختفاء متلاشية للنافذة السابقة -->
+        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
+    </style>
+</resources>

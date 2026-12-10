@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف التصريح الرئيسي لتطبيق SOS Intervention -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 2. تصريح استعلامات الحزم الإلزامي منذ أندرويد 11 (API 30) لأن دالة resolveActivity ترجع null بدونه حتى لو كان التطبيق مثبتاً -->
+    <queries>
+        <!-- 3. السماح باكتشاف تطبيقات الاتصال الهاتفي لرابط الهاتف -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <!-- 4. السماح باكتشاف تطبيقات الخرائط للروابط الجغرافية -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <!-- 5. السماح باكتشاف تطبيقات البريد الإلكتروني لروابط البريد -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <!-- 6. السماح باكتشاف تطبيقات الرسائل القصيرة لروابط الرسائل -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+    </queries>
+
+    <!-- 7. إعدادات التطبيق وربط فئة SosApplication لتطبيق المظهر المحفوظ عند الإقلاع -->
+    <application
+        android:name=".SosApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SOSIntervention">
+
+        <!-- 8. النشاط الرئيسي المزود بسمة شاشة البداية عند فتح التطبيق فقط -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting">
+            <!-- 9. مرشح الإقلاع لتعيين هذا النشاط كنقطة الدخول الوحيدة للتطبيق -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 10. نشاط تفاصيل الخبير دون سمة شاشة البداية ومع تحديد النشاط الأب وعنوان افتراضي -->
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false"
+            android:label="@string/titre_detail"
+            android:parentActivityName=".MainActivity" />
+
+    </application>
+
+</manifest>

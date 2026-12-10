@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف السلاسل النصية باللغة الفرنسية لتطبيق SOS Intervention -->
+<resources>
+    <!-- 2. اسم التطبيق الرئيسي وعنوانه الفرعي -->
+    <string name="app_name">SOS Intervention</string>
+    <string name="sous_titre_app">Urgences domestiques 24h/24</string>
+
+    <!-- 3. نص خانة التصفية الخاصة بعرض الخبراء المتاحين فقط -->
+    <string name="filtre_disponibles">Afficher uniquement les disponibles</string>
+
+    <!-- 4. نصوص أزرار التفاعل في شاشة تفاصيل الخبير -->
+    <string name="btn_appeler">Appeler</string>
+    <string name="btn_localiser">Localiser</string>
+    <string name="btn_devis">Demander un devis</string>
+
+    <!-- 5. رسائل التنبيه الصريحة عند عدم توفر تطبيق مناسب لتنفيذ العملية -->
+    <string name="toast_pas_app_appel">Aucune application de téléphone n\'est installée : impossible d\'appeler cet expert.</string>
+    <string name="toast_pas_app_carte">Aucune application de cartographie n\'est installée : impossible de localiser cet expert.</string>
+    <string name="toast_pas_app_message">Aucune application de messagerie électronique n\'est installée : impossible d\'envoyer la demande de devis.</string>
+    <string name="toast_pas_app_sms">Aucune application SMS n\'est installée : impossible d\'envoyer la demande de devis.</string>
+    <string name="toast_numero_invalide">Numéro de téléphone invalide : impossible d\'effectuer cette action.</string>
+    <string name="toast_email_invalide">Adresse email invalide : impossible d\'envoyer la demande de devis.</string>
+
+    <!-- 6. صيغة عرض ترتيب الخبير من بين العدد الإجمالي -->
+    <string name="format_rang">Intervenant n°%1$d sur %2$d</string>
+
+    <!-- 7. صيغة عرض التعريفة الساعية بالدينار التونسي -->
+    <string name="format_tarif">%s DT/h</string>
+
+    <!-- 8. أوصاف إمكانية الوصول للأيقونات والرسوم التوضيحية -->
+    <string name="cd_icone_specialite">Icône de la spécialité de l\'expert</string>
+    <string name="cd_disponible">Disponible</string>
+    <string name="cd_indisponible">Indisponible</string>
+    <string name="cd_changer_theme">Changer l\'apparence</string>
+    <string name="cd_illustration_vide">Illustration liste vide</string>
+    <string name="cd_icone_telephone">Icône téléphone</string>
+    <string name="cd_icone_email">Icône adresse email</string>
+    <string name="cd_icone_gps">Icône position GPS</string>
+
+    <!-- 9. رسالة تظهر عند فراغ قائمة الخبراء المعروضة -->
+    <string name="liste_vide">Aucun expert disponible pour le moment</string>
+
+    <!-- 10. صيغة المفرد والجمع لعداد الخبراء المعروضين في القائمة -->
+    <plurals name="compteur_experts">
+        <item quantity="one">%d expert affiché</item>
+        <item quantity="other">%d experts affichés</item>
+    </plurals>
+
+    <!-- 11. عنوان افتراضي لشاشة تفاصيل الخبير -->
+    <string name="titre_detail">Fiche de l\'intervenant</string>
+
+    <!-- 12. رسالة خطأ تظهر عند فتح شاشة التفاصيل دون بيانات صالحة -->
+    <string name="toast_donnees_manquantes">Impossible d\'afficher la fiche : données manquantes</string>
+
+    <!-- 13. نصوص شارة التوفر وملاحظة التعريفة في بطاقة التدخل -->
+    <string name="badge_disponible">Disponible</string>
+    <string name="badge_indisponible">Indisponible</string>
+    <string name="mention_tarif_indispo">Expert indisponible, tarif non applicable actuellement</string>
+
+    <!-- 14. تسميات حقول التواصل والموقع الجغرافي في بطاقة التدخل -->
+    <string name="libelle_telephone">Téléphone</string>
+    <string name="libelle_email">Email</string>
+    <string name="libelle_gps">Position GPS</string>
+
+    <!-- 15. نصوص نافذة اختيار القناة وقوالب طلب عرض السعر دون التوقيع الذي يضاف برمجياً -->
+    <string name="titre_choix_canal">Choisir le canal d\'envoi</string>
+    <string name="canal_email">Par email</string>
+    <string name="canal_sms">Par SMS</string>
+    <string name="devis_sujet">Demande de devis : %1$s (%2$s)</string>
+    <string name="devis_corps">Bonjour %1$s,\n\nJe souhaite obtenir un devis pour une intervention urgente en tant que %2$s. Pourriez-vous m\'indiquer vos disponibilités et une estimation du coût ?\n\nCordialement,</string>
+
+    <!-- 16. نصوص محدد المظهر بين الوضع النهاري والليلي وإعداد النظام -->
+    <string name="theme_titre_dialogue">Apparence</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="theme_systeme">Selon le système</string>
+
+    <!-- 17. اسم الانتقال المشترك لأيقونة الخبير بين الشاشتين -->
+    <string name="transition_icone_expert" translatable="false">transition_icone_expert</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف السمات المخصص للوضع الليلي لتطبيق SOS Intervention -->
+<resources>
+    <!-- 2. السمة الأساسية الليلية المعتمدة على Material 3 دون شريط إجراءات افتراضي -->
+    <style name="Base.Theme.SOSIntervention" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 3. تعيين أدوار الألوان الرئيسية والثانوية والسطوح الداكنة -->
+        <item name="colorPrimary">@color/couleur_primaire</item>
+        <item name="colorOnPrimary">@color/texte_sur_primaire</item>
+        <item name="colorPrimaryVariant">@color/couleur_primaire_fonce</item>
+        <item name="colorSecondary">@color/couleur_accent</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSurface">@color/surface_carte</item>
+        <item name="colorOnSurface">@color/texte_principal</item>
+        <item name="android:colorBackground">@color/fond_ecran</item>
+        <item name="android:windowBackground">@color/fond_ecran</item>
+        <item name="colorError">@color/rouge_indisponible</item>
+
+        <!-- 4. تعيين ألوان شريط الحالة وشريط التنقل لتتناغم مع الوضع الليلي -->
+        <item name="android:statusBarColor">@color/degrade_debut</item>
+        <item name="android:navigationBarColor">@color/fond_ecran</item>
+
+        <!-- 5. تفعيل انتقالات العناصر المشتركة بين الأنشطة -->
+        <item name="android:windowActivityTransitions">true</item>
+    </style>
+</resources>

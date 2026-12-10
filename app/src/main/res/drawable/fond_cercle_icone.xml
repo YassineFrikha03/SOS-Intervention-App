@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. شكل دائري لخلفية أيقونة التخصص يتم تظليله برمجياً بنسبة خمسة عشر بالمئة من لون التخصص -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- 2. تعبئة أساسية قابلة للتظليل الديناميكي عبر المحول -->
+    <solid android:color="@color/surface_carte" />
+</shape>

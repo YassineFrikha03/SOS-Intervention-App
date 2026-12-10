@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. تعريف الأيقونة التكيفية الجديدة للتطبيق مع طبقة الأيقونة الموضوعية لأندرويد 13 فما فوق -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 2. طبقة الخلفية المتدرجة للأيقونة -->
+    <background android:drawable="@drawable/ic_launcher_background_sos" />
+    <!-- 3. الطبقة الأمامية المتضمنة المنزل ومفتاح الصيانة والموجات -->
+    <foreground android:drawable="@drawable/ic_launcher_foreground_sos" />
+    <!-- 4. الطبقة أحادية اللون للأيقونات الموضوعية -->
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome_sos" />
+</adaptive-icon>
