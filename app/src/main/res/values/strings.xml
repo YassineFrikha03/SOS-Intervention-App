@@ -22,4 +22,18 @@
 
     <!-- 7. صيغة عرض التعريفة الساعية بالدينار التونسي -->
     <string name="format_tarif">%s DT/h</string>
+
+    <!-- 8. أوصاف إمكانية الوصول لأيقونة التخصص ومؤشر حالة التوفر -->
+    <string name="cd_icone_specialite">Icône de la spécialité de l\'expert</string>
+    <string name="cd_disponible">Disponible</string>
+    <string name="cd_indisponible">Indisponible</string>
+
+    <!-- 9. رسالة تظهر عند فراغ قائمة الخبراء المعروضة -->
+    <string name="liste_vide">Aucun expert disponible pour le moment</string>
+
+    <!-- 10. صيغة المفرد والجمع لعداد الخبراء المعروضين في القائمة -->
+    <plurals name="compteur_experts">
+        <item quantity="one">%d expert affiché</item>
+        <item quantity="other">%d experts affichés</item>
+    </plurals>
 </resources>
