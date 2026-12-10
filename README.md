@@ -24,8 +24,9 @@ Application Android native développée en **Java pur** (sans Kotlin, sans Compo
 
 | Membre | Compte GitHub | Branche personnelle | Contributions réalisées |
 |---|---|---|---|
-| **EL AYACHI Omar** | `omarelayachi-cmd` | `dev-omar` | Parties 1 à 5 complètes (modèle, données, adaptateur, filtre dynamique, navigation explicite, fiche complète, Intents implicites sécurisés, bonus splash screen animé & cascade d'entrée, documentation et captures) |
+| **EL AYACHI Omar** | `omarelayachi-cmd` | `dev-omar` | Parties 1 à 5 complètes (modèle, données, adaptateur, filtre dynamique, navigation explicite, fiche complète, Intents implicites sécurisés, bonus splash screen animé & cascade d'entrée, refonte visuelle Material Design 3, documentation et captures) |
 | **Yassine Frikha** | `YassineFrikha03` | `dev-yassine` | Initialisation du dépôt GitHub (`main`) et développement sur la branche dédiée `dev-yassine` |
+| **Anas Zaghdoud A02** | `—` | `dev_6-mohamed-anas-zaghdoud` | Membre du groupe — branche dédiée `dev_6-mohamed-anas-zaghdoud` |
 
 ---
 
@@ -122,7 +123,7 @@ flowchart LR
 
 ---
 
-## 6. Tableau de conformité au cahier des charges
+## 7. Tableau de conformité au cahier des charges
 
 | Exigence de l'énoncé | Implémentation (fichier + méthode) | Statut |
 |---|---|---|
@@ -142,12 +143,12 @@ flowchart LR
 | Action Localiser (`ACTION_VIEW` `geo:`) | `DetailActivity.localiserExpert()` → `Locale.US` + `Uri.encode()` | ✅ |
 | Action Demander un devis (`ACTION_SENDTO`) avec signature finale | `DetailActivity.construireCorpsDevis()`, `envoyerDevisParEmail()`, `envoyerDevisParSms()` terminés par `ExtraKeys.SIGNATURE` | ✅ |
 | Sécurisation `resolveActivity` + `Toast` explicite + `<queries>` | `DetailActivity.lancerIntentSecurise()` + `AndroidManifest.xml` (`<queries>` 4 intents) | ✅ |
-| 100 % des commentaires en arabe numérotés | Vérifié automatiquement sur **47 fichiers** (0 anomalie, 0 `TODO`) | ✅ |
-| Une branche par membre & nb commits ≥ nb jours | Branches `dev-omar` (**38 commits**) et `dev-yassine` (**22 commits**) sur 2 jours distincts | ✅ |
+| 100 % des commentaires en arabe numérotés | Vérifié automatiquement sur **65 fichiers** (0 anomalie, 0 `TODO`) | ✅ |
+| Une branche par membre & nb commits ≥ nb jours | Branches `dev-omar` (**51 commits**), `dev-yassine` (**22 commits**) et `dev_6-mohamed-anas-zaghdoud` sur 2 jours distincts | ✅ |
 
 ---
 
-## 7. Choix techniques justifiés
+## 8. Choix techniques justifiés
 
 - **Liste maître (`listeComplete`) + copie (`listeAffichee`)** : `ArrayAdapter` stocke la référence de la liste passée à son constructeur ; passer une copie et construire une nouvelle liste dans `construireListeFiltree()` garantit que `clear()` dans `mettreAJourListe()` ne vide jamais la source de données ni la liste passée en paramètre.
 - **`expertAdapter.getItem(position)` dans le clic** : quand le filtre est coché, l'indice `position` correspond à la liste filtrée et non à `listeComplete` ; lire l'expert depuis l'adaptateur garantit l'ouverture de la bonne fiche et le bon rang `n°X sur 8`.
@@ -158,7 +159,7 @@ flowchart LR
 
 ---
 
-## 8. Installation et lancement
+## 9. Installation et lancement
 
 ### Prérequis
 - **Android Studio** (Ladybug / Meerkat ou version récente)
@@ -176,7 +177,7 @@ cd SOS-Intervention-App
 
 ---
 
-## 9. Scénarios de test pour le correcteur
+## 10. Scénarios de test pour le correcteur
 
 1. **Splash screen & cascade initiale** : lancer l'application à froid → observer le fond rouge avec pulsation du logo SOS (~1 s), la sortie fluide (~450 ms) puis l'apparition en cascade des lignes de l'annuaire et le compteur **« 14 experts affichés »**.
 2. **Règle d'affichage conditionnelle & cas limite** : vérifier que les 3 premiers experts (`Mohamed Ben Salah` 55 DT, `Sami Trabelsi` 65 DT, `Karim Jebali` 80 DT) ont un fond gris clair et un tarif rouge barré, tandis que `Leila Gharbi` (indisponible à **50 DT** exactement) et `Nizar Bouazizi` (disponible à 60 DT) conservent le style normal. Faire défiler rapidement haut/bas pour vérifier l'absence de résidu de recyclage.
@@ -195,17 +196,18 @@ cd SOS-Intervention-App
 
 ---
 
-## 10. Organisation Git
+## 11. Organisation Git
 
-- **Stratégie de branches** : branche d'intégration `main` protégée + une branche personnelle par membre (`dev-omar`, `dev-yassine`), intégrées vers `main` par Pull Request avec **merge commit** (sans squash ni suppression des branches).
+- **Stratégie de branches** : branche d'intégration `main` protégée + une branche personnelle par membre (`dev-omar`, `dev-yassine`, `dev_6-mohamed-anas-zaghdoud`), intégrées vers `main` par Pull Request avec **merge commit** (sans squash ni suppression des branches).
 - **Convention de commits** : format conventionnel en français (`chore:`, `build:`, `feat(model):`, `feat(adapter):`, `feat(main):`, `feat(detail):`, `fix(anim):`, `docs:`, `refactor:`).
 - **Activité réelle vérifiée** :
-  - `dev-omar` : **38 commits** sur **2 jours distincts** (`2026-12-06`, `2026-12-10`).
+  - `dev-omar` : **51 commits** sur **2 jours distincts** (`2026-12-06`, `2026-12-10`).
   - `dev-yassine` : **22 commits**.
+  - `dev_6-mohamed-anas-zaghdoud` : branche dédiée créée sur le dépôt distant.
 - **Tag de rendu** : `v1.0-rendu` prévu sur `main` après fusion finale.
 
 ---
 
-## 11. Auteurs et mention académique
+## 12. Auteurs et mention académique
 
-Projet réalisé par **EL AYACHI Omar** (avec **Yassine Frikha**) dans le cadre de l'examen DS2 du module **Développement Mobile** — **3ème BI, FSEGT (Université de Tunis El Manar), 2026–2027**.
+Projet réalisé par **EL AYACHI Omar**, **Yassine Frikha** et **Anas Zaghdoud A02** dans le cadre de l'examen DS2 du module **Développement Mobile** — **3ème BI, FSEGT (Université de Tunis El Manar), 2026–2027**.
