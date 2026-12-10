@@ -1,24 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. واجهة النشاط الرئيسي الأولية للتحقق من تشغيل المشروع -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- 1. التخطيط الرئيسي للشاشة الأولى مرتب عمودياً لعرض خانة التصفية والعداد وقائمة الخبراء -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- 2. نص ترحيبي مؤقت يعرض اسم التطبيق في وسط الشاشة -->
-    <TextView
-        android:id="@+id/tvTitreInitial"
-        android:layout_width="wrap_content"
+    <!-- 2. خانة التصفية في أعلى الشاشة لعرض الخبراء المتاحين فقط -->
+    <CheckBox
+        android:id="@+id/cbDisponibles"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/app_name"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:checked="false"
+        android:padding="12dp"
+        android:text="@string/filtre_disponibles"
+        android:textColor="@color/texte_principal"
+        android:textSize="15sp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- 3. نص ثانوي يعرض عدد الخبراء الظاهرين حالياً في القائمة -->
+    <TextView
+        android:id="@+id/tvCompteur"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/texte_secondaire"
+        android:textSize="13sp"
+        tools:text="14 experts affichés" />
+
+    <!-- 4. خط فاصل رفيع يفصل منطقة التصفية عن قائمة الخبراء -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/gris_clair_ligne" />
+
+    <!-- 5. قائمة الخبراء العمودية مع رسم مؤثر النقر فوق خلفية السطر الديناميكية -->
+    <ListView
+        android:id="@+id/lvExperts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@color/gris_clair_ligne"
+        android:dividerHeight="1dp"
+        android:drawSelectorOnTop="true"
+        tools:listitem="@layout/item_expert" />
+
+    <!-- 6. رسالة وسطية مخفية افتراضياً تظهر تلقائياً عبر القائمة عند غياب أي خبير للعرض -->
+    <TextView
+        android:id="@+id/tvListeVide"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="@string/liste_vide"
+        android:textColor="@color/texte_secondaire"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+</LinearLayout>
