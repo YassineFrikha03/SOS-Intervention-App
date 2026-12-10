@@ -23,6 +23,12 @@
             </intent-filter>
         </activity>
 
+        <!-- 5. نشاط تفاصيل الخبير دون سمة شاشة البداية ومع تحديد النشاط الأب -->
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
     </application>
 
 </manifest>

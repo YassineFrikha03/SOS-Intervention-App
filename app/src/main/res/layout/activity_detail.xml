@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. تخطيط مؤقت وبسيط لشاشة تفاصيل الخبير للتحقق من جميع البيانات المنقولة -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".DetailActivity">
+
+    <!-- 2. حاوية عمودية لعرض الأيقونة والترتيب والبيانات المستقبَلة مؤقتاً -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 3. أيقونة تخصص الخبير المنقولة عبر معرف المورد -->
+        <ImageView
+            android:id="@+id/ivDetailIcone"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:contentDescription="@string/cd_icone_specialite"
+            android:scaleType="fitCenter"
+            tools:src="@drawable/ic_plombier" />
+
+        <!-- 4. نص يعرض ترتيب الخبير ضمن القائمة المعروضة حالياً -->
+        <TextView
+            android:id="@+id/tvRang"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/couleur_primaire"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Intervenant n°4 sur 14" />
+
+        <!-- 5. نص مؤقت يسرد جميع القيم المستلمة للتحقق من سلامة النقل قبل التصميم النهائي -->
+        <TextView
+            android:id="@+id/tvDebugExtras"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="6dp"
+            android:textColor="@color/texte_principal"
+            android:textSize="15sp"
+            tools:text="Nom : Leila Gharbi" />
+
+    </LinearLayout>
+
+</ScrollView>

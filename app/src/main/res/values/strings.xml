@@ -36,4 +36,13 @@
         <item quantity="one">%d expert affiché</item>
         <item quantity="other">%d experts affichés</item>
     </plurals>
+
+    <!-- 11. عنوان افتراضي لشاشة تفاصيل الخبير -->
+    <string name="titre_detail">Fiche de l\'intervenant</string>
+
+    <!-- 12. رسالة خطأ تظهر عند فتح شاشة التفاصيل دون بيانات صالحة -->
+    <string name="toast_donnees_manquantes">Impossible d\'afficher la fiche : données manquantes</string>
+
+    <!-- 13. قالب نصي مؤقت لعرض جميع البيانات المستقبَلة في شاشة التفاصيل للتحقق -->
+    <string name="format_debug_extras">Nom : %1$s\nSpécialité : %2$s\nTarif : %3$.1f DT/h\nTéléphone : %4$s\nEmail : %5$s\nLatitude : %6$.4f\nLongitude : %7$.4f\nDisponibilité : %8$s\nIcône : %9$d\nPosition : %10$d\nTotal : %11$d</string>
 </resources>
