@@ -17,6 +17,7 @@ import androidx.core.splashscreen.SplashScreen;
 
 import com.example.sosintervention.data.ExpertData;
 import com.example.sosintervention.model.Expert;
+import com.example.sosintervention.utils.AnimationHelper;
 
 import java.util.ArrayList;
 
@@ -59,10 +60,11 @@ public class MainActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
 
-        // 13. التحقق مما إذا كان النشاط يُعاد إنشاؤه مثل حالة تدوير الشاشة لتجنب إعادة تشغيل الحركة
+        // 13. التحقق من إعادة إنشاء النشاط أو تعطيل الحركات على الجهاز لتفادي أي تأخير أو حركة غير مرغوبة
         final boolean estRecreation = (savedInstanceState != null);
-        if (estRecreation) {
-            // 14. إنهاء شاشة البداية فوراً عند إعادة إنشاء النشاط
+        final boolean animationsActives = AnimationHelper.animationsActivees(this);
+        if (estRecreation || !animationsActives) {
+            // 14. إنهاء شاشة البداية فوراً عند إعادة إنشاء النشاط أو عند تعطيل الحركات في النظام
             animationSplashTerminee = true;
         } else {
             // 15. إبقاء شاشة البداية ظاهرة فقط ريثما تكتمل حركة الشعار دون محاكاة أي تحميل وهمي
@@ -74,8 +76,8 @@ public class MainActivity extends AppCompatActivity {
 
         // 16. إعداد حركة خروج مخصصة لشاشة البداية بتكبير الشعار وتلاشي الخلفية
         splashScreen.setOnExitAnimationListener(provider -> {
-            // 17. إزالة شاشة البداية مباشرة عند إعادة الإنشاء دون إعادة تشغيل حركة الخروج
-            if (estRecreation) {
+            // 17. إزالة شاشة البداية مباشرة عند إعادة الإنشاء أو عند تعطيل الحركات على الجهاز
+            if (estRecreation || !animationsActives) {
                 provider.remove();
                 return;
             }
