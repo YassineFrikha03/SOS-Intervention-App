@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. شعار تطبيق الطوارئ المتجهي المصمم داخل المنطقة الآمنة الدائرية بقطر 72 من أصل 108 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 2. مجموعة موجات صفارة الإنذار حول الشعار بنقطة ارتكاز في المركز تماماً -->
+    <group
+        android:name="groupe_ondes"
+        android:pivotX="54"
+        android:pivotY="54">
+
+        <!-- 3. الموجة الداخلية الأولى المكونة من قوسين أبيضين شبه شفافين على الجانبين -->
+        <path
+            android:name="onde_interne"
+            android:pathData="M70.97,37.03 A24,24 0 0,1 70.97,70.97 M37.03,70.97 A24,24 0 0,1 37.03,37.03"
+            android:strokeAlpha="0.85"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.6" />
+
+        <!-- 4. الموجة الخارجية الثانية المكونة من قوسين أبيضين أكثر شفافية داخل المنطقة الآمنة -->
+        <path
+            android:name="onde_externe"
+            android:pathData="M74.51,33.49 A29,29 0 0,1 74.51,74.51 M33.49,74.51 A29,29 0 0,1 33.49,33.49"
+            android:strokeAlpha="0.55"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.2" />
+    </group>
+
+    <!-- 5. مجموعة الشعار المركزي القابل للنبض بنقطة ارتكاز في المركز -->
+    <group
+        android:name="groupe_logo"
+        android:pivotX="54"
+        android:pivotY="54">
+
+        <!-- 6. الدائرة البيضاء الممتلئة في وسط الشعار -->
+        <path
+            android:name="cercle_fond"
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,35 A19,19 0 1,1 54,73 A19,19 0 1,1 54,35 Z" />
+
+        <!-- 7. علامة الصليب الحمراء للطوارئ باللون الرئيسي للتطبيق -->
+        <path
+            android:name="croix_urgence"
+            android:fillColor="@color/couleur_primaire"
+            android:pathData="M50,43h8v7h7v8h-7v7h-8v-7h-7v-8h7V43z" />
+    </group>
+
+</vector>
