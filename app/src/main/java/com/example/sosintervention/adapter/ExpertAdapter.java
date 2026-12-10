@@ -1,6 +1,8 @@
 package com.example.sosintervention.adapter;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -94,7 +96,20 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             holder.ivPastilleDispo.setContentDescription(getContext().getString(R.string.cd_indisponible));
         }
 
-        // 15. إرجاع السطر الجاهز للعرض داخل القائمة
+        // 15. تطبيق قاعدة العرض الشرطية باستخدام دالة النموذج المركزية للخبير غير المتاح بسعر يفوق 50 ديناراً
+        if (expert.estIndisponibleEtCher()) {
+            // 16. تلوين خلفية السطر بالرمادي الفاتح وتلوين التعريفة بالأحمر مع وضع خط شطب عليها
+            vueLigne.setBackgroundColor(couleurGrisClair);
+            holder.tvTarif.setTextColor(couleurRougeTarif);
+            holder.tvTarif.setPaintFlags(holder.tvTarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+        } else {
+            // 17. إعادة تهيئة كاملة للنمط الافتراضي لأن السطر قد يكون معاد التدوير من عنصر سابق رمادي ومشطوب
+            vueLigne.setBackgroundColor(Color.TRANSPARENT);
+            holder.tvTarif.setTextColor(couleurTextePrincipal);
+            holder.tvTarif.setPaintFlags(holder.tvTarif.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
+        }
+
+        // 18. إرجاع السطر الجاهز للعرض داخل القائمة
         return vueLigne;
     }
 }
