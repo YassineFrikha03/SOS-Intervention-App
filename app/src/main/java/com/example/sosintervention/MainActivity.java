@@ -15,6 +15,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
@@ -28,39 +29,32 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Locale;
 
 // Activite 1 : L'Annuaire principal mta3 les intervenants SOS Intervention
 public class MainActivity extends AppCompatActivity {
 
-    // Lista el kemla fi el memoire (fiha 14 experts mnaww3in >= 12 matloubin)
+    // Lista el kemla fi el memoire (14 experts mnaww3in >= 12 matloubin)
     private ArrayList<Expert> listeCompleteExperts;
 
-    // Instance WA7IDA mta3 ExpertAdapter (ma n3awdouch nasn3ou new ExpertAdapter jemla)
+    // Instance WA7IDA mta3 ExpertAdapter (rafraichissement blech reinstanciation)
     private ExpertAdapter expertAdapter;
 
-    // Composants graphiques mta3 l'interface
+    // Composants graphiques epures
     private ListView listViewExperts;
     private MaterialSwitch switchFiltreDisponibles;
     private EditText etRechercheExpert;
     private TextView btnEffacerRecherche;
-    private ChipGroup chipGroupTri;
     private LinearProgressIndicator progressFiltreRapide;
-    private TextView tvStatTotal;
-    private TextView tvStatDisponibles;
-    private TextView tvStatMoyenne;
+    private TextView tvResumeCompteur;
 
-    // Overlay de chargement ki nemchiw men MainActivity le DetailActivity
+    // Overlay de chargement ki nemchiw le DetailActivity
     private FrameLayout overlayPageLoader;
     private MaterialCardView cardPageLoader;
     private TextView tvLoaderTitle;
@@ -89,20 +83,16 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // 1. Nrabtou les composants XML m3a el code Java
+        // 1. Nrabtou les vues XML m3a el code Java
         listViewExperts = findViewById(R.id.listViewExperts);
         switchFiltreDisponibles = findViewById(R.id.switchFiltreDisponibles);
         etRechercheExpert = findViewById(R.id.etRechercheExpert);
         btnEffacerRecherche = findViewById(R.id.btnEffacerRecherche);
-        chipGroupTri = findViewById(R.id.chipGroupTri);
         progressFiltreRapide = findViewById(R.id.progressFiltreRapide);
-        tvStatTotal = findViewById(R.id.tvStatTotal);
-        tvStatDisponibles = findViewById(R.id.tvStatDisponibles);
-        tvStatMoyenne = findViewById(R.id.tvStatMoyenne);
+        tvResumeCompteur = findViewById(R.id.tvResumeCompteur);
         LinearLayout layoutEmptyState = findViewById(R.id.layoutEmptyState);
-        ExtendedFloatingActionButton fabAjouterExpert = findViewById(R.id.fabAjouterExpert);
+        ImageButton btnAdminAjouter = findViewById(R.id.btnAdminAjouter);
 
-        // Composants mta3 el loading overlay bin les pages
         overlayPageLoader = findViewById(R.id.overlayPageLoader);
         cardPageLoader = findViewById(R.id.cardPageLoader);
         tvLoaderTitle = findViewById(R.id.tvLoaderTitle);
@@ -119,15 +109,15 @@ public class MainActivity extends AppCompatActivity {
         expertAdapter = new ExpertAdapter(this, copieInitiale);
         listViewExperts.setAdapter(expertAdapter);
 
-        mettreAJourStatistiques(copieInitiale);
+        mettreAJourCompteur(copieInitiale);
 
         // 4. Filtre dynamique : rafraichissement fou9 nafs l'instance expertAdapter blech reinstanciation
         switchFiltreDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> {
             animerBarreChargementFiltre();
-            appliquerFiltresEtTri(true);
+            appliquerFiltres(true);
         });
 
-        // 5. Recherche en direct b l'isem walla el specialite + bouton effacer ✕
+        // 5. Recherche fluide b l'isem walla el specialite
         btnEffacerRecherche.setOnClickListener(v -> etRechercheExpert.setText(""));
         etRechercheExpert.addTextChangedListener(new TextWatcher() {
             @Override
@@ -137,7 +127,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 btnEffacerRecherche.setVisibility(s != null && s.length() > 0 ? View.VISIBLE : View.GONE);
-                appliquerFiltresEtTri(false);
+                appliquerFiltres(false);
             }
 
             @Override
@@ -145,13 +135,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 6. Tri rapide b soum el se3a fou9 nafs l'adapter
-        chipGroupTri.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            animerBarreChargementFiltre();
-            appliquerFiltresEtTri(true);
-        });
-
-        // 7. Navigation : clic 3la ligne yaffichi el loader el moderne w y7el DetailActivity b Intent explicite
+        // 6. Navigation : clic 3la ligne yaffichi el loader w y7el DetailActivity b Intent explicite
         listViewExperts.setOnItemClickListener((parent, view, position, id) -> {
             if (transitionEnCours) {
                 return;
@@ -162,14 +146,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 8. Fonctionnalite Admin (Yassine Frikha & Omar Ayachi) bech yzidou expert jdid
-        fabAjouterExpert.setOnClickListener(v -> afficherDialogueAjoutAdmin());
+        // 7. Bouton Admin discret fi el header (Yassine Frikha & Omar Ayachi)
+        btnAdminAjouter.setOnClickListener(v -> afficherDialogueAjoutAdmin());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Ki narj3ou men DetailActivity, nkhobbiw l'overlay de chargement bech el saf7a tabda ndhifa
         transitionEnCours = false;
         if (overlayPageLoader != null) {
             overlayPageLoader.setVisibility(View.GONE);
@@ -182,7 +165,7 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
     }
 
-    // Animation khfifa mta3 barre de chargement ki nbadlou el filtre walla el tri
+    // Animation khfifa mta3 barre de chargement ki nbadlou el filtre
     private void animerBarreChargementFiltre() {
         progressFiltreRapide.setVisibility(View.VISIBLE);
         progressFiltreRapide.setAlpha(1f);
@@ -192,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
                     .setDuration(180)
                     .withEndAction(() -> progressFiltreRapide.setVisibility(View.INVISIBLE))
                     .start();
-        }, 240);
+        }, 220);
     }
 
     // Methode t3abbi 14 experts mnaww3in fi Tounis (disponibles w indisponibles, soum <= 50 w > 50 DT)
@@ -366,8 +349,8 @@ public class MainActivity extends AppCompatActivity {
         ));
     }
 
-    // Methode tfiltri w trattab el lista w t7ayyen nafs l'instance mta3 ExpertAdapter (blech reinstanciation)
-    private void appliquerFiltresEtTri(boolean relancerAnimationCascade) {
+    // Filtrage fou9 nafs l'instance mta3 ExpertAdapter blech reinstanciation
+    private void appliquerFiltres(boolean relancerAnimation) {
         boolean uniquementDisponibles = switchFiltreDisponibles.isChecked();
         String texteRecherche = etRechercheExpert.getText() != null
                 ? etRechercheExpert.getText().toString().trim().toLowerCase(Locale.ROOT)
@@ -391,71 +374,56 @@ public class MainActivity extends AppCompatActivity {
             listeFiltree.add(expert);
         }
 
-        int checkedChipId = chipGroupTri.getCheckedChipId();
-        if (checkedChipId == R.id.chipTriTarifCroissant) {
-            Collections.sort(listeFiltree, Comparator.comparingDouble(Expert::getTarifHoraire));
-        } else if (checkedChipId == R.id.chipTriTarifDecroissant) {
-            Collections.sort(listeFiltree, (e1, e2) -> Double.compare(e2.getTarifHoraire(), e1.getTarifHoraire()));
-        }
-
         // Mise a jour fou9 l'adaptateur el mawjoud blech new ExpertAdapter !
         expertAdapter.mettreAJourListe(listeFiltree);
 
-        if (relancerAnimationCascade) {
+        if (relancerAnimation) {
             listViewExperts.scheduleLayoutAnimation();
         }
 
-        mettreAJourStatistiques(listeFiltree);
+        mettreAJourCompteur(listeFiltree);
     }
 
-    // Methode t7ayyen les compteurs KPI fi el header
-    private void mettreAJourStatistiques(ArrayList<Expert> listeCourante) {
+    // Resume discret fi el header (ex: 14 intervenants • 9 disponibles)
+    private void mettreAJourCompteur(ArrayList<Expert> listeCourante) {
         int total = listeCourante.size();
         int nbDisponibles = 0;
-        double sommeTarifs = 0.0;
-
         for (Expert e : listeCourante) {
             if (e.isEstDisponible()) {
                 nbDisponibles++;
             }
-            sommeTarifs += e.getTarifHoraire();
         }
-
-        tvStatTotal.setText(String.valueOf(total));
-        tvStatDisponibles.setText(String.valueOf(nbDisponibles));
-
-        if (total > 0) {
-            double moyenne = sommeTarifs / total;
-            tvStatMoyenne.setText(String.format(Locale.FRANCE, "%.0f DT/h", moyenne));
-        } else {
-            tvStatMoyenne.setText("0 DT/h");
-        }
+        tvResumeCompteur.setText(String.format(
+                Locale.FRANCE,
+                "%d intervenants • %d disponibles",
+                total,
+                nbDisponibles
+        ));
     }
 
-    // Affiche l'overlay de loading anime m3a el logo 9bal ma y7el DetailActivity b transition slide fluide
+    // Loader anime 9bal ma n7ellou DetailActivity b Intent explicite
     private void ouvrirFicheAvecLoading(Expert expert, int positionDansListe, int totalDansListe) {
         transitionEnCours = true;
-        tvLoaderTitle.setText("Fiche de " + expert.getNom());
-        tvLoaderSubtitle.setText(expert.getSpecialite() + " • Chargement...");
+        tvLoaderTitle.setText(expert.getNom());
+        tvLoaderSubtitle.setText(expert.getSpecialite());
 
         overlayPageLoader.setAlpha(0f);
         overlayPageLoader.setVisibility(View.VISIBLE);
         overlayPageLoader.animate()
                 .alpha(1f)
-                .setDuration(150)
+                .setDuration(140)
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
 
-        cardPageLoader.setScaleX(0.86f);
-        cardPageLoader.setScaleY(0.86f);
+        cardPageLoader.setScaleX(0.9f);
+        cardPageLoader.setScaleY(0.9f);
         cardPageLoader.animate()
                 .scaleX(1f)
                 .scaleY(1f)
-                .setDuration(220)
-                .setInterpolator(new OvershootInterpolator(1.2f))
+                .setDuration(200)
+                .setInterpolator(new OvershootInterpolator(1.1f))
                 .start();
 
-        // Ba3d 340ms mta3 loading fluide, n7ellou DetailActivity b Intent explicite
         uiHandler.postDelayed(() -> {
             if (isFinishing()) {
                 return;
@@ -481,10 +449,10 @@ public class MainActivity extends AppCompatActivity {
                     R.anim.slide_in_right,
                     R.anim.slide_out_left
             );
-        }, 340);
+        }, 300);
     }
 
-    // Dialogue moderne khass bel Admins (Yassine Frikha & Omar Ayachi) bech yzidou expert jdid
+    // Dialogue Admin (Yassine Frikha & Omar Ayachi) bech yzidou expert jdid
     private void afficherDialogueAjoutAdmin() {
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_expert, null);
 
@@ -560,30 +528,25 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     int indexSpec = spinnerSpecialite.getSelectedItemPosition();
-                    String specialiteChoisie = specialites[indexSpec];
-                    int iconeChoisie = iconesAssociees[indexSpec];
-                    boolean disponible = switchDispo.isChecked();
-
                     Expert nouvelExpert = new Expert(
                             nom,
-                            specialiteChoisie,
+                            specialites[indexSpec],
                             tarif,
                             tel,
                             email,
                             36.8189,
                             10.1658,
-                            disponible,
-                            iconeChoisie
+                            switchDispo.isChecked(),
+                            iconesAssociees[indexSpec]
                     );
                     listeCompleteExperts.add(0, nouvelExpert);
 
-                    // N7aynou nafs l'instance mta3 ExpertAdapter m3a animation
                     animerBarreChargementFiltre();
-                    appliquerFiltresEtTri(true);
+                    appliquerFiltres(true);
 
                     Toast.makeText(
                             MainActivity.this,
-                            "Intervenant " + nom + " ajouté par l'admin !",
+                            "Intervenant " + nom + " ajouté.",
                             Toast.LENGTH_SHORT
                     ).show();
                 })
