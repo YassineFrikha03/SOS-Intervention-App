@@ -11,6 +11,18 @@
         <item name="android:statusBarColor">@color/couleur_primaire_foncee</item>
     </style>
 
-    <!-- 6. السمة النهائية المطبقة على التطبيق -->
+    <!-- 6. السمة النهائية المطبقة على التطبيق بعد انتهاء شاشة البداية -->
     <style name="Theme.SOSIntervention" parent="Base.Theme.SOSIntervention" />
+
+    <!-- 7. سمة شاشة البداية الرسمية للنظام مع الشعار المتحرك والانتقال السلس نحو السمة الرئيسية -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- 8. تعيين لون خلفية شاشة البداية المتكيف مع الوضع النهاري والليلي -->
+        <item name="windowSplashScreenBackground">@color/splash_fond</item>
+        <!-- 9. تعيين الشعار المتجهي المتحرك المعروض وسط شاشة البداية -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_logo_sos</item>
+        <!-- 10. تعيين مدة حركة الشعار بما لا يتجاوز ثانية واحدة -->
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <!-- 11. تعيين السمة الفعلية التي ينتقل إليها النشاط فور انتهاء شاشة البداية -->
+        <item name="postSplashScreenTheme">@style/Theme.SOSIntervention</item>
+    </style>
 </resources>

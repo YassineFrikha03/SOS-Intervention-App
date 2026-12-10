@@ -2,7 +2,7 @@
 <!-- 1. ملف التصريح الرئيسي لتطبيق SOS Intervention -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 2. إعدادات التطبيق والنشاط الرئيسي عند التشغيل -->
+    <!-- 2. إعدادات التطبيق والسمة العامة المطبقة على جميع الأنشطة -->
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -11,10 +11,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SOSIntervention">
 
-        <!-- 3. النشاط الرئيسي الذي يظهر عند فتح التطبيق -->
+        <!-- 3. النشاط الرئيسي المزود بسمة شاشة البداية عند فتح التطبيق فقط -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting">
+            <!-- 4. مرشح الإقلاع لتعيين هذا النشاط كنقطة الدخول الوحيدة للتطبيق -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

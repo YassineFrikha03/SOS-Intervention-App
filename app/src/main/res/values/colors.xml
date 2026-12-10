@@ -8,6 +8,7 @@
     <!-- 3. الألوان الرئيسية لهوية التطبيق الخاصة بالطوارئ -->
     <color name="couleur_primaire">#E53935</color>
     <color name="couleur_primaire_foncee">#B71C1C</color>
+    <color name="splash_fond">#E53935</color>
 
     <!-- 4. ألوان مؤشرات التوفر الخضراء والحمراء -->
     <color name="vert_disponible">#2E7D32</color>
