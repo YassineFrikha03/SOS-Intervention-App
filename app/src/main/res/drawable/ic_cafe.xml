@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icone Reparateur Machine a Cafe -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M18.5,3H6C4.9,3 4,3.9 4,5V10.71C4,14.54 6.95,17.89 10.78,18C14.74,18.12 18,14.94 18,11V9H18.5C20.43,9 22,7.43 22,5.5C22,3.57 20.43,3 18.5,3ZM16,5V8H6V5H16ZM18.5,7H18V5H18.5C19.33,5 20,5.67 20,6.5C20,6.78 19.33,7 18.5,7ZM4,19H20V21H4V19Z" />
+</vector>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond degrade profond bleu saphir mta3 SplashActivity -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="#0F2052"
+                android:endColor="#1D4ED8"
+                android:startColor="#060B1A"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Cercle lumineux decoratif fou9 3al limin -->
+    <item
+        android:bottom="420dp"
+        android:left="180dp"
+        android:right="-120dp"
+        android:top="-120dp">
+        <shape android:shape="oval">
+            <solid android:color="#1860A5FA" />
+        </shape>
+    </item>
+    <!-- Cercle lumineux decoratif louta 3al isar -->
+    <item
+        android:bottom="-140dp"
+        android:left="-120dp"
+        android:right="180dp"
+        android:top="460dp">
+        <shape android:shape="oval">
+            <solid android:color="#16FB923C" />
+        </shape>
+    </item>
+</layer-list>

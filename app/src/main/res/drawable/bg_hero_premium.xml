@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header hero multi-couches bleu saphir profond avec cercles lumineux -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="#102359"
+                android:endColor="#1D4ED8"
+                android:startColor="#060C1E"
+                android:type="linear" />
+            <corners
+                android:bottomLeftRadius="30dp"
+                android:bottomRightRadius="30dp" />
+        </shape>
+    </item>
+    <!-- Halo decoratif en haut a droite -->
+    <item
+        android:bottom="90dp"
+        android:left="230dp"
+        android:right="-70dp"
+        android:top="-70dp">
+        <shape android:shape="oval">
+            <solid android:color="#1A60A5FA" />
+        </shape>
+    </item>
+    <!-- Halo chaud discret en bas a gauche -->
+    <item
+        android:bottom="-50dp"
+        android:left="-60dp"
+        android:right="250dp"
+        android:top="100dp">
+        <shape android:shape="oval">
+            <solid android:color="#14FB923C" />
+        </shape>
+    </item>
+</layer-list>
