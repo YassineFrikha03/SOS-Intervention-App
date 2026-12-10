@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. تعريف الأيقونة التكيفية للتطبيق -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 2. طبقة الخلفية للأيقونة -->
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <!-- 3. الطبقة الأمامية للأيقونة -->
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

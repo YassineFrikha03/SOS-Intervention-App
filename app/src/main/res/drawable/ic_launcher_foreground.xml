@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. الشكل الأمامي لأيقونة التطبيق على شكل علامة طوارئ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 2. مسار علامة الصليب البيضاء الخاصة بخدمة الطوارئ -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,30h12v18h18v12H60v18H48V60H30V48h18V30z" />
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف السمة الرئيسية لتطبيق SOS Intervention -->
+<resources>
+    <!-- 2. السمة الأساسية المعتمدة على Material3 في الوضع النهاري -->
+    <style name="Base.Theme.SOSIntervention" parent="Theme.Material3.DayNight">
+    </style>
+
+    <!-- 3. السمة النهائية المطبقة على التطبيق -->
+    <style name="Theme.SOSIntervention" parent="Base.Theme.SOSIntervention" />
+</resources>

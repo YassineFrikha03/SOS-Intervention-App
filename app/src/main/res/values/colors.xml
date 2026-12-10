@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. ملف الألوان الأساسية الافتراضية للمشروع -->
+<resources>
+    <!-- 2. اللون الأسود القياسي -->
+    <color name="black">#FF000000</color>
+    <!-- 3. اللون الأبيض القياسي -->
+    <color name="white">#FFFFFFFF</color>
+</resources>
