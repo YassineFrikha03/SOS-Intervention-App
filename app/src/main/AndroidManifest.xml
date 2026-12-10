@@ -47,10 +47,11 @@
             </intent-filter>
         </activity>
 
-        <!-- 10. نشاط تفاصيل الخبير دون سمة شاشة البداية ومع تحديد النشاط الأب -->
+        <!-- 10. نشاط تفاصيل الخبير دون سمة شاشة البداية ومع تحديد النشاط الأب وعنوان افتراضي -->
         <activity
             android:name=".DetailActivity"
             android:exported="false"
+            android:label="@string/titre_detail"
             android:parentActivityName=".MainActivity" />
 
     </application>
