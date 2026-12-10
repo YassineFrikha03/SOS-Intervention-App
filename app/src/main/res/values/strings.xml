@@ -12,10 +12,13 @@
     <string name="btn_localiser">Localiser</string>
     <string name="btn_devis">Demander un devis</string>
 
-    <!-- 5. رسائل التنبيه عند عدم وجود تطبيق مناسب لتنفيذ العملية -->
-    <string name="toast_pas_app_appel">Aucune application d\'appel disponible sur cet appareil</string>
-    <string name="toast_pas_app_carte">Aucune application de cartographie disponible sur cet appareil</string>
-    <string name="toast_pas_app_message">Aucune application de messagerie disponible sur cet appareil</string>
+    <!-- 5. رسائل التنبيه الصريحة عند عدم توفر تطبيق مناسب لتنفيذ العملية -->
+    <string name="toast_pas_app_appel">Aucune application de téléphone n\'est installée : impossible d\'appeler cet expert.</string>
+    <string name="toast_pas_app_carte">Aucune application de cartographie n\'est installée : impossible de localiser cet expert.</string>
+    <string name="toast_pas_app_message">Aucune application de messagerie électronique n\'est installée : impossible d\'envoyer la demande de devis.</string>
+    <string name="toast_pas_app_sms">Aucune application SMS n\'est installée : impossible d\'envoyer la demande de devis.</string>
+    <string name="toast_numero_invalide">Numéro de téléphone invalide : impossible d\'effectuer cette action.</string>
+    <string name="toast_email_invalide">Adresse email invalide : impossible d\'envoyer la demande de devis.</string>
 
     <!-- 6. صيغة عرض ترتيب الخبير من بين العدد الإجمالي -->
     <string name="format_rang">Intervenant n°%1$d sur %2$d</string>
@@ -43,6 +46,23 @@
     <!-- 12. رسالة خطأ تظهر عند فتح شاشة التفاصيل دون بيانات صالحة -->
     <string name="toast_donnees_manquantes">Impossible d\'afficher la fiche : données manquantes</string>
 
-    <!-- 13. قالب نصي مؤقت لعرض جميع البيانات المستقبَلة في شاشة التفاصيل للتحقق -->
+    <!-- 13. قالب نصي محفوظ من مرحلة التحقق السابقة -->
     <string name="format_debug_extras">Nom : %1$s\nSpécialité : %2$s\nTarif : %3$.1f DT/h\nTéléphone : %4$s\nEmail : %5$s\nLatitude : %6$.4f\nLongitude : %7$.4f\nDisponibilité : %8$s\nIcône : %9$d\nPosition : %10$d\nTotal : %11$d</string>
+
+    <!-- 14. نصوص شارة التوفر وملاحظة التعريفة في بطاقة التدخل -->
+    <string name="badge_disponible">Disponible</string>
+    <string name="badge_indisponible">Indisponible</string>
+    <string name="mention_tarif_indispo">Expert indisponible, tarif non applicable actuellement</string>
+
+    <!-- 15. تسميات حقول التواصل والموقع الجغرافي في بطاقة التدخل -->
+    <string name="libelle_telephone">Téléphone</string>
+    <string name="libelle_email">Email</string>
+    <string name="libelle_gps">Position GPS</string>
+
+    <!-- 16. نصوص نافذة اختيار القناة وقوالب طلب عرض السعر دون التوقيع الذي يضاف برمجياً -->
+    <string name="titre_choix_canal">Choisir le canal d\'envoi</string>
+    <string name="canal_email">Par email</string>
+    <string name="canal_sms">Par SMS</string>
+    <string name="devis_sujet">Demande de devis : %1$s (%2$s)</string>
+    <string name="devis_corps">Bonjour %1$s,\n\nJe souhaite obtenir un devis pour une intervention urgente en tant que %2$s. Pourriez-vous m\'indiquer vos disponibilités et une estimation du coût ?\n\nCordialement,</string>
 </resources>
