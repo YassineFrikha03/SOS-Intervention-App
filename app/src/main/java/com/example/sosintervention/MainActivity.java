@@ -24,7 +24,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.ViewCompat;
 
 import com.example.sosintervention.adapter.ExpertAdapter;
 import com.example.sosintervention.data.ExpertData;
@@ -239,8 +241,8 @@ public class MainActivity extends AppCompatActivity {
         // 43. ربط خانة التصفية بمستمع فوري بعد الاسترجاع مع تفعيل الحركة الزخرفية اللاحقة للتحديث
         cbDisponibles.setOnCheckedChangeListener((bouton, estCoche) -> appliquerFiltre(estCoche, true));
 
-        // 44. ربط النقر على أي صف في القائمة بفتح شاشة تفاصيل الخبير المختار
-        lvExperts.setOnItemClickListener((parent, vue, position, id) -> ouvrirFicheExpert(position));
+        // 44. ربط النقر على أي صف في القائمة بفتح شاشة تفاصيل الخبير مع تمرير عرض الصف للانتقال المشترك
+        lvExperts.setOnItemClickListener((parent, vue, position, id) -> ouvrirFicheExpert(vue, position));
 
         // 45. حساب عدد الخبراء المتاحين وعدد حالات غير المتاح ذي التعريفة الأكبر من 50 ديناراً
         int nbDisponibles = 0;
@@ -345,8 +347,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** 56. فتح شاشة تفاصيل الخبير عبر نية صريحة مع نقل جميع الحقول والترتيب والمجموع المعروض */
-    private void ouvrirFicheExpert(int position) {
+    /** 56. فتح شاشة تفاصيل الخبير عبر نية صريحة مع نقل جميع الحقول والانتقال المشترك لأيقونة التخصص */
+    private void ouvrirFicheExpert(View vueLigne, int position) {
         // 57. تجاهل أي نقرة ثانية سريعة تقع ضمن مهلة 600 ميلي ثانية لتفادي فتح بطاقتين
         long maintenant = SystemClock.elapsedRealtime();
         if (maintenant - dernierClicMs < DELAI_ANTI_DOUBLE_CLIC_MS) {
@@ -375,39 +377,54 @@ public class MainActivity extends AppCompatActivity {
         intent.putExtra(ExtraKeys.KEY_TOTAL, expertAdapter.getCount());
 
         // 60. لا نحتاج هنا إلى التحقق من توفر تطبيق خارجي لأن النية صريحة وموجهة إلى نشاط داخلي تابع لتطبيقنا
+        if (vueLigne != null && AnimationHelper.animationsActivees(this)) {
+            View icone = vueLigne.findViewById(R.id.ivIconeSpecialite);
+            if (icone != null) {
+                // 61. تفعيل الانتقال المشترك لأيقونة التخصص نحو شاشة التفاصيل عند تفعيل الحركات
+                String nomTransition = getString(R.string.transition_icone_expert);
+                ViewCompat.setTransitionName(icone, nomTransition);
+                ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(
+                        this,
+                        icone,
+                        nomTransition
+                );
+                startActivity(intent, options.toBundle());
+                return;
+            }
+        }
         startActivity(intent);
     }
 
-    /** 61. تحييد حركة تدرج القائمة فور انتهائها أو مباشرة عند التدوير وتعطيل الحركات لمنع تكرارها عند التصفية */
+    /** 62. تحييد حركة تدرج القائمة فور انتهائها أو مباشرة عند التدوير وتعطيل الحركات لمنع تكرارها عند التصفية */
     private void neutraliserAnimationCascade(boolean estRecreation, boolean animationsActives) {
         if (estRecreation || !animationsActives || lvExperts.getLayoutAnimation() == null) {
-            // 62. إزالة حركة التخطيط مباشرة لضمان عدم تشغيلها أبداً أثناء عمليات التصفية
+            // 63. إزالة حركة التخطيط مباشرة لضمان عدم تشغيلها أبداً أثناء عمليات التصفية
             lvExperts.setLayoutAnimation(null);
             return;
         }
-        // 63. إزالة حركة التخطيط تلقائياً فور انتهاء عرض التدرج الأولي
+        // 64. إزالة حركة التخطيط تلقائياً فور انتهاء عرض التدرج الأولي
         lvExperts.setLayoutAnimationListener(new Animation.AnimationListener() {
-            /** 64. استدعاء عند بداية حركة التدرج دون إجراء إضافي */
+            /** 65. استدعاء عند بداية حركة التدرج دون إجراء إضافي */
             @Override
             public void onAnimationStart(Animation animation) {
             }
 
-            /** 65. إزالة حركة التخطيط عند الانتهاء لضمان عدم إعادتها أثناء التصفية */
+            /** 66. إزالة حركة التخطيط عند الانتهاء لضمان عدم إعادتها أثناء التصفية */
             @Override
             public void onAnimationEnd(Animation animation) {
                 lvExperts.setLayoutAnimation(null);
             }
 
-            /** 66. استدعاء عند تكرار الحركة دون إجراء إضافي */
+            /** 67. استدعاء عند تكرار الحركة دون إجراء إضافي */
             @Override
             public void onAnimationRepeat(Animation animation) {
             }
         });
     }
 
-    /** 67. بناء قائمة جديدة ومستقلة انطلاقاً من القائمة الرئيسية المرجعية مع الحفاظ التام على الترتيب الأصلي */
+    /** 68. بناء قائمة جديدة ومستقلة انطلاقاً من القائمة الرئيسية المرجعية مع الحفاظ التام على الترتيب الأصلي */
     private ArrayList<Expert> construireListeFiltree(boolean uniquementDisponibles) {
-        // 68. إنشاء قائمة جديدة في كل مرة دون تعديل أو تفريغ القائمة الرئيسية أبداً
+        // 69. إنشاء قائمة جديدة في كل مرة دون تعديل أو تفريغ القائمة الرئيسية أبداً
         ArrayList<Expert> resultat = new ArrayList<>();
         for (Expert expert : listeComplete) {
             if (!uniquementDisponibles || expert.isEstDisponible()) {
@@ -417,16 +434,16 @@ public class MainActivity extends AppCompatActivity {
         return resultat;
     }
 
-    /** 69. تطبيق التصفية بتحديث البيانات بشكل متزامن وفوري أولاً ثم تشغيل حركة زخرفية خفيفة عند الطلب */
+    /** 70. تطبيق التصفية بتحديث البيانات بشكل متزامن وفوري أولاً ثم تشغيل حركة زخرفية خفيفة عند الطلب */
     private void appliquerFiltre(boolean uniquementDisponibles, boolean anime) {
-        // 70. حفظ العدد السابق وتحديث المحول الحالي فوراً بقائمة جديدة دون إعادة إنشائه ودون أي تأخير داخل رد نداء
+        // 71. حفظ العدد السابق وتحديث المحول الحالي فوراً بقائمة جديدة دون إعادة إنشائه ودون أي تأخير داخل رد نداء
         int ancienTotal = expertAdapter.getCount();
         expertAdapter.mettreAJourListe(construireListeFiltree(uniquementDisponibles));
         mettreAJourCompteur(ancienTotal, anime);
-        // 71. إعادة موضع التمرير إلى أعلى القائمة دون جدولة أي حركة تدرج
+        // 72. إعادة موضع التمرير إلى أعلى القائمة دون جدولة أي حركة تدرج
         lvExperts.setSelection(0);
 
-        // 72. تشغيل حركة بصرية زخرفية خفيفة على القائمة بعد اكتمال التحديث الفعلي للبيانات فقط
+        // 73. تشغيل حركة بصرية زخرفية خفيفة على القائمة بعد اكتمال التحديث الفعلي للبيانات فقط
         lvExperts.animate().cancel();
         if (anime && AnimationHelper.animationsActivees(this)) {
             float decalagePx = TypedValue.applyDimension(
@@ -441,14 +458,14 @@ public class MainActivity extends AppCompatActivity {
                     .translationY(0f)
                     .setDuration(DUREE_ANIM_FILTRE_MS)
                     .setListener(new AnimatorListenerAdapter() {
-                        /** 73. تثبيت الظهور الكامل للقائمة عند نهاية حركة التصفية */
+                        /** 74. تثبيت الظهور الكامل للقائمة عند نهاية حركة التصفية */
                         @Override
                         public void onAnimationEnd(@NonNull Animator animation) {
                             lvExperts.setAlpha(1f);
                             lvExperts.setTranslationY(0f);
                         }
 
-                        /** 74. تثبيت الظهور الكامل عند الإلغاء لمنع بقاء القائمة شبه شفافة */
+                        /** 75. تثبيت الظهور الكامل عند الإلغاء لمنع بقاء القائمة شبه شفافة */
                         @Override
                         public void onAnimationCancel(@NonNull Animator animation) {
                             lvExperts.setAlpha(1f);
@@ -462,7 +479,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** 75. تحديث عداد الخبراء بحركة عد رقمية سلسة مع إلغاء أي حركة سابقة وضمان القيمة النهائية */
+    /** 76. تحديث عداد الخبراء بحركة عد رقمية سلسة مع إلغاء أي حركة سابقة وضمان القيمة النهائية */
     private void mettreAJourCompteur(int ancienNombre, boolean anime) {
         if (animateurCompteur != null) {
             animateurCompteur.cancel();
@@ -479,13 +496,13 @@ public class MainActivity extends AppCompatActivity {
             afficherTexteCompteur(valeur);
         });
         animateurCompteur.addListener(new AnimatorListenerAdapter() {
-            /** 76. تثبيت النص النهائي الصحيح للعداد عند انتهاء الحركة */
+            /** 77. تثبيت النص النهائي الصحيح للعداد عند انتهاء الحركة */
             @Override
             public void onAnimationEnd(@NonNull Animator animation) {
                 afficherTexteCompteur(nouveauNombre);
             }
 
-            /** 77. تثبيت النص النهائي الصحيح للعداد حتى في حالة إلغاء الحركة */
+            /** 78. تثبيت النص النهائي الصحيح للعداد حتى في حالة إلغاء الحركة */
             @Override
             public void onAnimationCancel(@NonNull Animator animation) {
                 afficherTexteCompteur(nouveauNombre);
@@ -494,19 +511,19 @@ public class MainActivity extends AppCompatActivity {
         animateurCompteur.start();
     }
 
-    /** 78. تنسيق وعرض نص العداد باستخدام مورد المفرد والجمع في ملف النصوص */
+    /** 79. تنسيق وعرض نص العداد باستخدام مورد المفرد والجمع في ملف النصوص */
     private void afficherTexteCompteur(int nbAffiches) {
         tvCompteur.setText(getResources().getQuantityString(R.plurals.compteur_experts, nbAffiches, nbAffiches));
     }
 
-    /** 79. تحميل قائمة شريط الأدوات المحتوية على زر تبديل المظهر */
+    /** 80. تحميل قائمة شريط الأدوات المحتوية على زر تبديل المظهر */
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
     }
 
-    /** 80. تحديث أيقونة زر المظهر بين الهلال والشمس بحسب الوضع الفعلي للواجهة */
+    /** 81. تحديث أيقونة زر المظهر بين الهلال والشمس بحسب الوضع الفعلي للواجهة */
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         MenuItem itemTheme = menu.findItem(R.id.action_theme);
@@ -517,7 +534,7 @@ public class MainActivity extends AppCompatActivity {
         return super.onPrepareOptionsMenu(menu);
     }
 
-    /** 81. معالجة النقر على زر المظهر لفتح نافذة اختيار الوضع النهاري أو الليلي أو وضع النظام */
+    /** 82. معالجة النقر على زر المظهر لفتح نافذة اختيار الوضع النهاري أو الليلي أو وضع النظام */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_theme) {
@@ -527,7 +544,7 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    /** 82. عرض مربع حوار Material لاختيار المظهر مع تدوير الأيقونة قبل التطبيق */
+    /** 83. عرض مربع حوار Material لاختيار المظهر مع تدوير الأيقونة قبل التطبيق */
     private void afficherSelecteurTheme() {
         int modeActuel = ThemeManager.getModeSauvegarde(this);
         CharSequence[] options = new CharSequence[]{
@@ -542,7 +559,7 @@ public class MainActivity extends AppCompatActivity {
                     if (choix == modeActuel) {
                         return;
                     }
-                    // 83. تدوير أيقونة المظهر 180 درجة مع التلاشي قبل تبديل الوضع إذا كانت الحركات مفعلة
+                    // 84. تدوير أيقونة المظهر 180 درجة مع التلاشي قبل تبديل الوضع إذا كانت الحركات مفعلة
                     View vueIconeTheme = (toolbarPrincipale != null)
                             ? toolbarPrincipale.findViewById(R.id.action_theme)
                             : null;
@@ -562,7 +579,7 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** 84. إلغاء المهمة المؤجلة وحركات العداد والقائمة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
+    /** 85. إلغاء المهمة المؤجلة وحركات العداد والقائمة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
     @Override
     protected void onDestroy() {
         super.onDestroy();
