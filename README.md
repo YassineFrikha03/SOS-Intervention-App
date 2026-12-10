@@ -65,11 +65,11 @@ L'application allie le **respect strict de toutes les contraintes techniques du 
 
 ```mermaid
 flowchart LR
-    Splash["SplashActivity\n(Logo animé + Barre de loading)"] -->|"Transition Fade/Scale"| Main["MainActivity\n(Annuaire ListView + Filtres & KPI)"]
-    Main -->|"Intent explicite (clés YFOA_*)\n+ Loader de transition"| Detail["DetailActivity\n(Profil complet + Rang + Simulateur DT)"]
-    Detail -->|"ACTION_DIAL (tel:)\n+ resolveActivity()"| Dialer["Composeur Téléphonique"]
-    Detail -->|"ACTION_VIEW (geo:)\n+ resolveActivity()"| Maps["Application Cartographie GPS"]
-    Detail -->|"ACTION_SENDTO (mailto: / smsto:)\n+ Signature Yassine Frikha et Omar Ayachi"| Mail["Messagerie Email / SMS"]
+    Splash["SplashActivity (Logo et Loading)"] -->|"Transition Fade/Scale"| Main["MainActivity (Annuaire ListView et Filtres)"]
+    Main -->|"Intent explicite YFOA_* et Loader"| Detail["DetailActivity (Profil, Rang et Simulateur DT)"]
+    Detail -->|"ACTION_DIAL (tel:) + resolveActivity()"| Dialer["Composeur Telephonique"]
+    Detail -->|"ACTION_VIEW (geo:) + resolveActivity()"| Maps["Cartographie GPS"]
+    Detail -->|"ACTION_SENDTO + Signature Admins"| Mail["Messagerie Email / SMS"]
 ```
 
 ---
