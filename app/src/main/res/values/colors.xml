@@ -1,8 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. ملف الألوان الأساسية الافتراضية للمشروع -->
+<!-- 1. ملف الألوان الكامل لتطبيق SOS Intervention -->
 <resources>
-    <!-- 2. اللون الأسود القياسي -->
+    <!-- 2. الألوان الأساسية القياسية -->
     <color name="black">#FF000000</color>
-    <!-- 3. اللون الأبيض القياسي -->
     <color name="white">#FFFFFFFF</color>
+
+    <!-- 3. الألوان الرئيسية لهوية التطبيق الخاصة بالطوارئ -->
+    <color name="couleur_primaire">#E53935</color>
+    <color name="couleur_primaire_foncee">#B71C1C</color>
+
+    <!-- 4. ألوان مؤشرات التوفر الخضراء والحمراء -->
+    <color name="vert_disponible">#2E7D32</color>
+    <color name="rouge_indisponible">#C62828</color>
+
+    <!-- 5. ألوان التمييز الشرطي للخبير غير المتاح ذي السعر المرتفع -->
+    <color name="gris_clair_ligne">#E0E0E0</color>
+    <color name="rouge_tarif">#D32F2F</color>
+
+    <!-- 6. ألوان النصوص الرئيسية والثانوية -->
+    <color name="texte_principal">#212121</color>
+    <color name="texte_secondaire">#757575</color>
+
+    <!-- 7. ألوان تظليل أيقونات التخصصات المختلفة -->
+    <color name="icone_plombier">#1976D2</color>
+    <color name="icone_serrurier">#F57C00</color>
+    <color name="icone_electricien">#F9A825</color>
+    <color name="icone_cafe">#6D4C41</color>
+    <color name="icone_telecom">#00897B</color>
+    <color name="icone_vitrier">#0288D1</color>
+    <color name="icone_chauffagiste">#E64A19</color>
+    <color name="icone_climatisation">#00ACC1</color>
+    <color name="icone_electromenager">#5E35B1</color>
+    <color name="icone_menuisier">#8D6E63</color>
 </resources>

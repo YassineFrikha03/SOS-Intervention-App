@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 1. ملف السمة الرئيسية لتطبيق SOS Intervention -->
 <resources>
-    <!-- 2. السمة الأساسية المعتمدة على Material3 في الوضع النهاري -->
+    <!-- 2. السمة الأساسية المعتمدة على تصميم الطوارئ باللون الرئيسي الأحمر -->
     <style name="Base.Theme.SOSIntervention" parent="Theme.Material3.DayNight">
+        <!-- 3. تعيين اللون الرئيسي للتطبيق -->
+        <item name="colorPrimary">@color/couleur_primaire</item>
+        <!-- 4. تعيين الدرجة الداكنة من اللون الرئيسي -->
+        <item name="colorPrimaryVariant">@color/couleur_primaire_foncee</item>
+        <!-- 5. تعيين لون شريط الحالة العلوي -->
+        <item name="android:statusBarColor">@color/couleur_primaire_foncee</item>
     </style>
 
-    <!-- 3. السمة النهائية المطبقة على التطبيق -->
+    <!-- 6. السمة النهائية المطبقة على التطبيق -->
     <style name="Theme.SOSIntervention" parent="Base.Theme.SOSIntervention" />
 </resources>

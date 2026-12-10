@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. ملف النصوص الأساسية للتطبيق -->
+<!-- 1. ملف السلاسل النصية باللغة الفرنسية لتطبيق SOS Intervention -->
 <resources>
-    <!-- 2. اسم التطبيق المعروض للمستخدم -->
+    <!-- 2. اسم التطبيق الرئيسي -->
     <string name="app_name">SOS Intervention</string>
+
+    <!-- 3. نص خانة التصفية الخاصة بعرض الخبراء المتاحين فقط -->
+    <string name="filtre_disponibles">Afficher uniquement les disponibles</string>
+
+    <!-- 4. نصوص أزرار التفاعل في شاشة تفاصيل الخبير -->
+    <string name="btn_appeler">Appeler</string>
+    <string name="btn_localiser">Localiser</string>
+    <string name="btn_devis">Demander un devis</string>
+
+    <!-- 5. رسائل التنبيه عند عدم وجود تطبيق مناسب لتنفيذ العملية -->
+    <string name="toast_pas_app_appel">Aucune application d\'appel disponible sur cet appareil</string>
+    <string name="toast_pas_app_carte">Aucune application de cartographie disponible sur cet appareil</string>
+    <string name="toast_pas_app_message">Aucune application de messagerie disponible sur cet appareil</string>
+
+    <!-- 6. صيغة عرض ترتيب الخبير من بين العدد الإجمالي -->
+    <string name="format_rang">Intervenant n°%1$d sur %2$d</string>
+
+    <!-- 7. صيغة عرض التعريفة الساعية بالدينار التونسي -->
+    <string name="format_tarif">%s DT/h</string>
 </resources>
