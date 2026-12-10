@@ -1,5 +1,6 @@
 package com.example.sosintervention;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Paint;
 import android.os.Bundle;
@@ -9,6 +10,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -164,7 +167,24 @@ public class DetailActivity extends AppCompatActivity {
         ));
     }
 
-    /** 20. إنهاء شاشة التفاصيل عند الضغط على زر الرجوع في الشريط العلوي للحفاظ على حالة التصفية في الشاشة الرئيسية */
+    /** 20. الدالة الوحيدة لتشغيل جميع النوايا الضمنية بأمان بعد التحقق من وجود تطبيق متوافق */
+    private void lancerIntentSecurise(@NonNull Intent intent, @StringRes int messageErreur) {
+        // 21. التحقق الإلزامي من وجود تطبيق قادر على معالجة النية الضمنية قبل محاولة تشغيلها
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            try {
+                // 22. حماية مزدوجة بالتقاط الاستثناء في حال تعذر فتح التطبيق الخارجي لحظة الإطلاق
+                startActivity(intent);
+            } catch (ActivityNotFoundException e) {
+                // 23. إعلام المستخدم برسالة واضحة ومحددة عند عدم توفر التطبيق المطلوب
+                Toast.makeText(this, messageErreur, Toast.LENGTH_LONG).show();
+            }
+        } else {
+            // 24. عرض رسالة التنبيه الصريحة دون تعطل التطبيق عند غياب أي تطبيق متوافق
+            Toast.makeText(this, messageErreur, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** 25. إنهاء شاشة التفاصيل عند الضغط على زر الرجوع في الشريط العلوي للحفاظ على حالة التصفية في الشاشة الرئيسية */
     @Override
     public boolean onSupportNavigateUp() {
         finish();
