@@ -8,13 +8,14 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- 2. خانة التصفية في أعلى الشاشة لعرض الخبراء المتاحين فقط -->
+    <!-- 2. خانة التصفية في أعلى الشاشة لعرض الخبراء المتاحين فقط مع تعطيل الاسترجاع التلقائي لتفادي التحديث المزدوج -->
     <CheckBox
         android:id="@+id/cbDisponibles"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:checked="false"
         android:padding="12dp"
+        android:saveEnabled="false"
         android:text="@string/filtre_disponibles"
         android:textColor="@color/texte_principal"
         android:textSize="15sp" />
