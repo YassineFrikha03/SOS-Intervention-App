@@ -26,8 +26,9 @@
         </intent>
     </queries>
 
-    <!-- 7. إعدادات التطبيق والسمة العامة المطبقة على جميع الأنشطة -->
+    <!-- 7. إعدادات التطبيق وربط فئة SosApplication لتطبيق المظهر المحفوظ عند الإقلاع -->
     <application
+        android:name=".SosApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
