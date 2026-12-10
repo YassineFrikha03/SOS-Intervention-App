@@ -179,7 +179,9 @@ public class MainActivity extends AppCompatActivity {
         // 33. تحديث نص العداد ليعرض العدد الأولي للخبراء الظاهرين
         mettreAJourCompteur();
 
-        // 34. TODO الجزء 3: إضافة مستمع خانة التصفية لتحديث القائمة عبر المحول نفسه دون إعادة إنشائه
+        // 34. ربط خانة التصفية بمستمع فوري يعيد تصفية القائمة دون أي زر تأكيد إضافي
+        cbDisponibles.setOnCheckedChangeListener((bouton, estCoche) -> appliquerFiltre(estCoche));
+
         // 35. TODO الجزء 3: إضافة مستمع النقر على سطر الخبير لفتح شاشة التفاصيل عبر نية صريحة
 
         // 36. حساب عدد الخبراء المتاحين وعدد حالات غير المتاح ذي التعريفة الأكبر من 50 ديناراً
@@ -207,13 +209,34 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /** 38. تحديث نص عداد الخبراء المعروضين حالياً في القائمة */
+    /** 38. بناء قائمة جديدة ومستقلة انطلاقاً من القائمة الرئيسية المرجعية مع الحفاظ التام على الترتيب الأصلي */
+    private ArrayList<Expert> construireListeFiltree(boolean uniquementDisponibles) {
+        // 39. إنشاء قائمة جديدة في كل مرة دون تعديل أو تفريغ القائمة الرئيسية أبداً
+        ArrayList<Expert> resultat = new ArrayList<>();
+        for (Expert expert : listeComplete) {
+            if (!uniquementDisponibles || expert.isEstDisponible()) {
+                resultat.add(expert);
+            }
+        }
+        return resultat;
+    }
+
+    /** 40. تطبيق التصفية بتحديث المحول الموجود نفسه دون إنشاء نسخة جديدة منه ودون تمرير قائمة العرض الداخلية */
+    private void appliquerFiltre(boolean uniquementDisponibles) {
+        // 41. تحديث المحول الحالي بقائمة جديدة تماماً لتجنب تفريغ القائمة الداخلية قبل الإضافة والالتزام بعدم إعادة إنشاء المحول
+        expertAdapter.mettreAJourListe(construireListeFiltree(uniquementDisponibles));
+        mettreAJourCompteur();
+        // 42. إعادة موضع التمرير إلى أعلى القائمة بعد كل عملية تصفية
+        lvExperts.setSelection(0);
+    }
+
+    /** 43. تحديث نص عداد الخبراء المعروضين حالياً في القائمة */
     private void mettreAJourCompteur() {
         int nbAffiches = expertAdapter.getCount();
         tvCompteur.setText(getResources().getQuantityString(R.plurals.compteur_experts, nbAffiches, nbAffiches));
     }
 
-    /** 39. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
+    /** 44. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
     @Override
     protected void onDestroy() {
         super.onDestroy();
