@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. خلفية متدرجة قطرياً لشريط الأدوات العلوي في الشاشة الرئيسية -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 2. تدرج خطي من لون بداية التدرج إلى لون نهايته وفق المظهر الحالي -->
+    <gradient
+        android:angle="315"
+        android:endColor="@color/degrade_fin"
+        android:startColor="@color/degrade_debut"
+        android:type="linear" />
+</shape>

@@ -11,6 +11,8 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -28,6 +30,9 @@ import com.example.sosintervention.data.ExpertData;
 import com.example.sosintervention.model.Expert;
 import com.example.sosintervention.utils.AnimationHelper;
 import com.example.sosintervention.utils.ExtraKeys;
+import com.example.sosintervention.utils.ThemeManager;
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
@@ -58,9 +63,10 @@ public class MainActivity extends AppCompatActivity {
     // 9. معامل تكبير الشعار أثناء حركة الخروج
     private static final float FACTEUR_ZOOM_SORTIE = 1.6f;
 
-    // 10. مدة حركة ظهور الترويسة وإزاحتها العمودية الابتدائية بوحدات الكثافة المستقلة
+    // 10. مدة حركة ظهور الترويسة وإزاحتها العمودية ومدة دوران أيقونة المظهر
     private static final long DUREE_ENTREE_ENTETE_MS = 300L;
     private static final float DECALAGE_ENTREE_ENTETE_DP = 24f;
+    private static final long DUREE_ROTATION_THEME_MS = 250L;
 
     // 11. القائمة الرئيسية المرجعية لجميع الخبراء والتي لن يتم تفريغها أبداً ولا تُمرر للمحول مباشرة
     private ArrayList<Expert> listeComplete;
@@ -71,7 +77,8 @@ public class MainActivity extends AppCompatActivity {
     // 13. المحول الوحيد طوال دورة حياة النشاط المسؤول عن عرض صفوف الخبراء
     private ExpertAdapter expertAdapter;
 
-    // 14. مراجع عناصر الواجهة الرئيسية في الشاشة الأولى
+    // 14. مراجع شريط الأدوات وعناصر الواجهة الرئيسية في الشاشة الأولى
+    private MaterialToolbar toolbarPrincipale;
     private ListView lvExperts;
     private CheckBox cbDisponibles;
     private TextView tvCompteur;
@@ -186,8 +193,11 @@ public class MainActivity extends AppCompatActivity {
             ensembleSortie.start();
         });
 
-        // 35. ربط النشاط بملف التصميم الرئيسي واستخراج عناصر الواجهة
+        // 35. ربط النشاط بملف التصميم الرئيسي وتثبيت شريط الأدوات وضبط أشرطة النظام
         setContentView(R.layout.activity_main);
+        ThemeManager.appliquerBarresSysteme(this);
+        toolbarPrincipale = findViewById(R.id.toolbarPrincipale);
+        setSupportActionBar(toolbarPrincipale);
         cbDisponibles = findViewById(R.id.cbDisponibles);
         tvCompteur = findViewById(R.id.tvCompteur);
         lvExperts = findViewById(R.id.lvExperts);
@@ -415,7 +425,70 @@ public class MainActivity extends AppCompatActivity {
         tvCompteur.setText(getResources().getQuantityString(R.plurals.compteur_experts, nbAffiches, nbAffiches));
     }
 
-    /** 72. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
+    /** 72. تحميل قائمة شريط الأدوات المحتوية على زر تبديل المظهر */
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    /** 73. تحديث أيقونة زر المظهر بين الهلال والشمس بحسب الوضع الفعلي للواجهة */
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        MenuItem itemTheme = menu.findItem(R.id.action_theme);
+        if (itemTheme != null) {
+            boolean estSombre = ThemeManager.estThemeSombreActif(this);
+            itemTheme.setIcon(estSombre ? R.drawable.ic_theme_soleil : R.drawable.ic_theme_lune);
+        }
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+    /** 74. معالجة النقر على زر المظهر لفتح نافذة اختيار الوضع النهاري أو الليلي أو وضع النظام */
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_theme) {
+            afficherSelecteurTheme();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /** 75. عرض مربع حوار Material لاختيار المظهر مع تدوير الأيقونة قبل التطبيق */
+    private void afficherSelecteurTheme() {
+        int modeActuel = ThemeManager.getModeSauvegarde(this);
+        CharSequence[] options = new CharSequence[]{
+                getString(R.string.theme_clair),
+                getString(R.string.theme_sombre),
+                getString(R.string.theme_systeme)
+        };
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.theme_titre_dialogue)
+                .setSingleChoiceItems(options, modeActuel, (dialogue, choix) -> {
+                    dialogue.dismiss();
+                    if (choix == modeActuel) {
+                        return;
+                    }
+                    // 76. تدوير أيقونة المظهر 180 درجة مع التلاشي قبل تبديل الوضع إذا كانت الحركات مفعلة
+                    View vueIconeTheme = (toolbarPrincipale != null)
+                            ? toolbarPrincipale.findViewById(R.id.action_theme)
+                            : null;
+                    if (vueIconeTheme != null && AnimationHelper.animationsActivees(this)) {
+                        vueIconeTheme.animate()
+                                .rotationBy(180f)
+                                .scaleX(0.6f)
+                                .scaleY(0.6f)
+                                .alpha(0f)
+                                .setDuration(DUREE_ROTATION_THEME_MS)
+                                .withEndAction(() -> ThemeManager.changerTheme(this, choix))
+                                .start();
+                    } else {
+                        ThemeManager.changerTheme(this, choix);
+                    }
+                })
+                .show();
+    }
+
+    /** 77. إلغاء المهمة المؤجلة عند تدمير النشاط لمنع أي تسرب في الذاكرة */
     @Override
     protected void onDestroy() {
         super.onDestroy();

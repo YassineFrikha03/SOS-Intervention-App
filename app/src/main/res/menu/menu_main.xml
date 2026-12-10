@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1. قائمة شريط الأدوات للشاشة الرئيسية المتضمنة زر اختيار المظهر -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- 2. عنصر التبديل بين المظهر النهاري والليلي ووضع النظام مع إظهار دائم في الشريط -->
+    <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme_lune"
+        android:title="@string/cd_changer_theme"
+        app:contentDescription="@string/cd_changer_theme"
+        app:showAsAction="always" />
+</menu>

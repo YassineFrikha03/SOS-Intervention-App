@@ -1,14 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1. التخطيط الرئيسي للشاشة الأولى مرتب عمودياً لعرض خانة التصفية والعداد وقائمة الخبراء -->
+<!-- 1. التخطيط الرئيسي للشاشة الأولى مرتب عمودياً لعرض شريط الأدوات وخانة التصفية والعداد وقائمة الخبراء -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fond_ecran"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- 2. خانة التصفية في أعلى الشاشة لعرض الخبراء المتاحين فقط مع تعطيل الاسترجاع التلقائي لتفادي التحديث المزدوج -->
+    <!-- 2. شريط الأدوات العلوي ذو الخلفية المتدرجة مع العنوان الرئيسي والفرعي ومحدد المظهر -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarPrincipale"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/fond_degrade_entete"
+        android:minHeight="?attr/actionBarSize"
+        android:paddingTop="4dp"
+        android:paddingBottom="6dp"
+        app:subtitle="@string/sous_titre_app"
+        app:subtitleTextColor="@color/texte_sur_primaire"
+        app:title="@string/app_name"
+        app:titleTextColor="@color/texte_sur_primaire" />
+
+    <!-- 3. خانة التصفية في أعلى الشاشة لعرض الخبراء المتاحين فقط مع تعطيل الاسترجاع التلقائي لتفادي التحديث المزدوج -->
     <CheckBox
         android:id="@+id/cbDisponibles"
         android:layout_width="match_parent"
@@ -20,7 +36,7 @@
         android:textColor="@color/texte_principal"
         android:textSize="15sp" />
 
-    <!-- 3. نص ثانوي يعرض عدد الخبراء الظاهرين حالياً في القائمة -->
+    <!-- 4. نص ثانوي يعرض عدد الخبراء الظاهرين حالياً في القائمة -->
     <TextView
         android:id="@+id/tvCompteur"
         android:layout_width="match_parent"
@@ -32,24 +48,24 @@
         android:textSize="13sp"
         tools:text="14 experts affichés" />
 
-    <!-- 4. خط فاصل رفيع يفصل منطقة التصفية عن قائمة الخبراء -->
+    <!-- 5. خط فاصل رفيع يفصل منطقة التصفية عن قائمة الخبراء -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/gris_clair_ligne" />
+        android:background="@color/contour_carte" />
 
-    <!-- 5. قائمة الخبراء العمودية مع رسم مؤثر النقر فوق خلفية السطر الديناميكية -->
+    <!-- 6. قائمة الخبراء العمودية مع رسم مؤثر النقر فوق خلفية السطر الديناميكية -->
     <ListView
         android:id="@+id/lvExperts"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:divider="@color/gris_clair_ligne"
+        android:divider="@color/contour_carte"
         android:dividerHeight="1dp"
         android:drawSelectorOnTop="true"
         tools:listitem="@layout/item_expert" />
 
-    <!-- 6. رسالة وسطية مخفية افتراضياً تظهر تلقائياً عبر القائمة عند غياب أي خبير للعرض -->
+    <!-- 7. رسالة وسطية مخفية افتراضياً تظهر تلقائياً عبر القائمة عند غياب أي خبير للعرض -->
     <TextView
         android:id="@+id/tvListeVide"
         android:layout_width="match_parent"
