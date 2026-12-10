@@ -111,9 +111,12 @@ public class DetailActivity extends AppCompatActivity {
 
         // 14. ربط زر الاتصال بفتح تطبيق الهاتف المجهز بالرقم دون الحاجة لأي صلاحية
         btnAppeler.setOnClickListener(vue -> appelerExpert());
+
+        // 15. ربط زر تحديد الموقع بفتح تطبيق الخرائط عبر الإحداثيات الجغرافية
+        btnLocaliser.setOnClickListener(vue -> localiserExpert());
     }
 
-    /** 15. تعبئة جميع مكونات البطاقة بما في ذلك الشارة والتعريفة الشرطية والإحداثيات الجغرافية */
+    /** 16. تعبئة جميع مكونات البطاقة بما في ذلك الشارة والتعريفة الشرطية والإحداثيات الجغرافية */
     private void afficherFicheExpert() {
         ImageView ivIconeDetail = findViewById(R.id.ivIconeDetail);
         TextView tvNomDetail = findViewById(R.id.tvNomDetail);
@@ -129,17 +132,17 @@ public class DetailActivity extends AppCompatActivity {
         btnLocaliser = findViewById(R.id.btnLocaliser);
         btnDevis = findViewById(R.id.btnDevis);
 
-        // 16. عرض أيقونة التخصص فقط إذا كان معرف المورد صالحاً
+        // 17. عرض أيقونة التخصص فقط إذا كان معرف المورد صالحاً
         if (expert.getIconeResId() != 0) {
             ivIconeDetail.setImageResource(expert.getIconeResId());
         }
 
-        // 17. عرض الاسم والتخصص وترتيب المتدخل في القائمة المعروضة
+        // 18. عرض الاسم والتخصص وترتيب المتدخل في القائمة المعروضة
         tvNomDetail.setText(expert.getNom());
         tvSpecialiteDetail.setText(expert.getSpecialite());
         tvRang.setText(getString(R.string.format_rang, position, total));
 
-        // 18. تهيئة شارة التوفر الخضراء أو الحمراء حسب حالة الخبير
+        // 19. تهيئة شارة التوفر الخضراء أو الحمراء حسب حالة الخبير
         if (expert.isEstDisponible()) {
             tvBadgeDispo.setText(R.string.badge_disponible);
             tvBadgeDispo.setBackgroundResource(R.drawable.badge_disponible);
@@ -148,7 +151,7 @@ public class DetailActivity extends AppCompatActivity {
             tvBadgeDispo.setBackgroundResource(R.drawable.badge_indisponible);
         }
 
-        // 19. عرض التعريفة المنسقة وتطبيق التلوين الأحمر والتشطيب والملاحظة إذا كان غير متاح وسعره يفوق 50 ديناراً
+        // 20. عرض التعريفة المنسقة وتطبيق التلوين الأحمر والتشطيب والملاحظة إذا كان غير متاح وسعره يفوق 50 ديناراً
         tvTarifDetail.setText(expert.getTarifFormate());
         if (expert.estIndisponibleEtCher()) {
             tvTarifDetail.setTextColor(ContextCompat.getColor(this, R.color.rouge_tarif));
@@ -160,7 +163,7 @@ public class DetailActivity extends AppCompatActivity {
             tvMentionTarif.setVisibility(View.GONE);
         }
 
-        // 20. عرض رقم الهاتف والبريد الإلكتروني والإحداثيات الجغرافية بنقطة عشرية قياسية
+        // 21. عرض رقم الهاتف والبريد الإلكتروني والإحداثيات الجغرافية بنقطة عشرية قياسية
         tvTelephoneDetail.setText(expert.getTelephone());
         tvEmailDetail.setText(expert.getEmail());
         tvGpsDetail.setText(String.format(
@@ -171,7 +174,7 @@ public class DetailActivity extends AppCompatActivity {
         ));
     }
 
-    /** 21. تنظيف رقم الهاتف من المسافات والشرطات والأقواس للحصول على رابط اتصال صالح */
+    /** 22. تنظيف رقم الهاتف من المسافات والشرطات والأقواس للحصول على رابط اتصال صالح */
     private String nettoyerNumeroTelephone(String numeroBrut) {
         if (numeroBrut == null) {
             return "";
@@ -179,37 +182,51 @@ public class DetailActivity extends AppCompatActivity {
         return numeroBrut.replaceAll("[\\s\\-()]", "");
     }
 
-    /** 22. فتح لوحة الاتصال الهاتفي بالرقم النظيف دون صلاحية اتصال مباشر لأن المستخدم يؤكد المكالمة بنفسه */
+    /** 23. فتح لوحة الاتصال الهاتفي بالرقم النظيف دون صلاحية اتصال مباشر لأن المستخدم يؤكد المكالمة بنفسه */
     private void appelerExpert() {
-        // 23. إزالة المسافات والرموز من الرقم لضمان صلاحية رابط الهاتف والتحقق من عدم فراغه
+        // 24. إزالة المسافات والرموز من الرقم لضمان صلاحية رابط الهاتف والتحقق من عدم فراغه
         String numero = nettoyerNumeroTelephone(expert.getTelephone());
         if (numero.isEmpty()) {
             Toast.makeText(this, R.string.toast_numero_invalide, Toast.LENGTH_SHORT).show();
             return;
         }
-        // 24. استخدام نية الطلب الهاتفي الآمنة التي تفتح لوحة الأرقام فقط ولا تتطلب أي صلاحية خطيرة
+        // 25. استخدام نية الطلب الهاتفي الآمنة التي تفتح لوحة الأرقام فقط ولا تتطلب أي صلاحية خطيرة
         Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + numero));
         lancerIntentSecurise(intent, R.string.toast_pas_app_appel);
     }
 
-    /** 25. الدالة الوحيدة لتشغيل جميع النوايا الضمنية بأمان بعد التحقق من وجود تطبيق متوافق */
+    /** 26. فتح أي تطبيق خرائط متوفر على موقع الخبير الجغرافي دون فرض حزمة محددة */
+    private void localiserExpert() {
+        // 27. تنسيق الإحداثيات بالمحلية الأمريكية لضمان النقطة العشرية وترميز اسم الخبير للعلامة
+        String lat = String.format(Locale.US, "%.6f", expert.getLatitude());
+        String lng = String.format(Locale.US, "%.6f", expert.getLongitude());
+        Uri uriGeo = Uri.parse(
+                "geo:" + lat + "," + lng
+                        + "?q=" + lat + "," + lng + "(" + Uri.encode(expert.getNom()) + ")"
+        );
+        // 28. إرسال نية العرض الجغرافي عبر الدالة الآمنة لعرض التنبيه عند غياب تطبيق خرائط
+        Intent intent = new Intent(Intent.ACTION_VIEW, uriGeo);
+        lancerIntentSecurise(intent, R.string.toast_pas_app_carte);
+    }
+
+    /** 29. الدالة الوحيدة لتشغيل جميع النوايا الضمنية بأمان بعد التحقق من وجود تطبيق متوافق */
     private void lancerIntentSecurise(@NonNull Intent intent, @StringRes int messageErreur) {
-        // 26. التحقق الإلزامي من وجود تطبيق قادر على معالجة النية الضمنية قبل محاولة تشغيلها
+        // 30. التحقق الإلزامي من وجود تطبيق قادر على معالجة النية الضمنية قبل محاولة تشغيلها
         if (intent.resolveActivity(getPackageManager()) != null) {
             try {
-                // 27. حماية مزدوجة بالتقاط الاستثناء في حال تعذر فتح التطبيق الخارجي لحظة الإطلاق
+                // 31. حماية مزدوجة بالتقاط الاستثناء في حال تعذر فتح التطبيق الخارجي لحظة الإطلاق
                 startActivity(intent);
             } catch (ActivityNotFoundException e) {
-                // 28. إعلام المستخدم برسالة واضحة ومحددة عند عدم توفر التطبيق المطلوب
+                // 32. إعلام المستخدم برسالة واضحة ومحددة عند عدم توفر التطبيق المطلوب
                 Toast.makeText(this, messageErreur, Toast.LENGTH_LONG).show();
             }
         } else {
-            // 29. عرض رسالة التنبيه الصريحة دون تعطل التطبيق عند غياب أي تطبيق متوافق
+            // 33. عرض رسالة التنبيه الصريحة دون تعطل التطبيق عند غياب أي تطبيق متوافق
             Toast.makeText(this, messageErreur, Toast.LENGTH_LONG).show();
         }
     }
 
-    /** 30. إنهاء شاشة التفاصيل عند الضغط على زر الرجوع في الشريط العلوي للحفاظ على حالة التصفية في الشاشة الرئيسية */
+    /** 34. إنهاء شاشة التفاصيل عند الضغط على زر الرجوع في الشريط العلوي للحفاظ على حالة التصفية في الشاشة الرئيسية */
     @Override
     public boolean onSupportNavigateUp() {
         finish();
